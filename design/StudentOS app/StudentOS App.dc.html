@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#101828;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#5046E5}a:hover{color:#3A31C4}button,input{font-family:inherit}*::-webkit-scrollbar{display:none}input::placeholder{color:#98A2B3}@keyframes sosDot{0%,80%,100%{opacity:.25}40%{opacity:1}}</style>
+</helmet>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" bg="#F6F7FB" hint-size="412px,892px">
+<div style="position:relative;height:100%;background:#F6F7FB;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#101828">
+
+<div ref="{{ scrollRef }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:10px 0 150px">
+
+  <!-- HOME -->
+  <sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:6px 18px 0;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button onClick="{{ go.profile }}" style="width:52px;height:52px;flex:none;border-radius:16px;border:0;background:#E3E1FB;color:#3A31C4;font-size:20px;font-weight:700;cursor:pointer">{{ initial }}</button>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.06em;color:#5046E5">STUDENTOS</div>
+          <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;margin-top:1px">Good morning {{ userName }} 👋</div>
+          <div style="font-size:13px;color:#667085;margin-top:2px">Monday, October 19</div>
+        </div>
+        <button onClick="{{ go.notifications }}" style="position:relative;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;font-size:22px;color:#101828;cursor:pointer">
+          {{ ic.bell }}
+          <sc-if value="{{ hasUnread }}"><span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:#F04438;border:2px solid #F6F7FB"></span></sc-if>
+        </button>
+      </div>
+
+      <sc-if value="{{ streaks }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ go.progress }}" style="border:0;cursor:pointer;text-align:left;background:#E7F6EE;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;color:#101828">
+          <span style="width:38px;height:38px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:20px;color:#F79009">{{ ic.flame }}</span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:700">You're 78% on track this week.</div>
+            <div style="font-size:12px;color:#667085;margin-top:2px">Little steps. Real progress.</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;color:#067647">7-day streak</span>
+        </button>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <button onClick="{{ go.tasks }}" style="border:0;cursor:pointer;text-align:left;background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:10px;color:#101828">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:12px;color:#667085">Tasks remaining</span><span style="font-size:17px;color:#5046E5;display:grid">{{ ic.checkCircle }}</span></div>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1">{{ stats.tasks }}</div>
+          <div style="font-size:11px;color:#667085">{{ stats.dueToday }} due today</div>
+        </button>
+        <button onClick="{{ go.exams }}" style="border:0;cursor:pointer;text-align:left;background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:10px;color:#101828">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:12px;color:#667085">Upcoming exams</span><span style="font-size:17px;color:#F79009;display:grid">{{ ic.cal }}</span></div>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1">{{ stats.exams }}</div>
+          <div style="font-size:11px;color:#667085">Next in {{ stats.nextDays }} days ↗</div>
+        </button>
+        <button onClick="{{ go.budget }}" style="border:0;cursor:pointer;text-align:left;background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:10px;color:#101828">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:12px;color:#667085">Budget remaining</span><span style="font-size:17px;color:#17B26A;display:grid">{{ ic.wallet }}</span></div>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1">{{ bud.left0 }}</div>
+          <div style="font-size:11px;color:#667085">€1,500 monthly</div>
+        </button>
+        <button onClick="{{ go.progress }}" style="border:0;cursor:pointer;text-align:left;background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:10px;color:#101828">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:12px;color:#667085">Study hours</span><span style="font-size:17px;color:#5046E5;display:grid">{{ ic.clock }}</span></div>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1">18.5</div>
+          <div style="font-size:11px;color:#667085">of 24 hrs this week</div>
+        </button>
+      </div>
+
+      <div style="background:#5046E5;color:#fff;border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 24px rgba(80,70,229,.25)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:17px;display:grid">{{ ic.sparkles }}</span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:.05em">YOUR DAILY EDGE</span>
+          <span style="margin-left:auto;font-size:11px;color:rgba(255,255,255,.8)">Made for you</span>
+        </div>
+        <div style="font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-0.01em;text-wrap:pretty">You should spend 2 hours on Machine Learning today to stay on schedule.</div>
+        <button onClick="{{ buildPlan }}" style="align-self:flex-start;border:0;background:none;color:#fff;padding:4px 0;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer">Build my study plan <span style="font-size:16px;display:grid">{{ ic.arrowR }}</span></button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <h2 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-0.01em">Your day, at a glance</h2>
+          <button onClick="{{ go.exams }}" style="border:0;background:none;padding:0;font-size:13px;font-weight:600;color:#5046E5;cursor:pointer">See calendar ↗</button>
+        </div>
+        <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="3">
+          <div style="display:flex;align-items:stretch;gap:14px;min-height:64px">
+            <div style="width:42px;flex:none;font-size:13px;color:#667085;display:flex;align-items:center">{{ a.time }}</div>
+            <div style="width:10px;flex:none;display:flex;flex-direction:column;align-items:center">
+              <span style="width:8px;height:8px;border-radius:50%;background:{{ a.solid }};margin-top:14px"></span>
+              <span style="flex:1;width:1px;background:#EAECF0;margin-top:4px"></span>
+            </div>
+            <div style="flex:1;min-width:0;padding:10px 0">
+              <div style="font-size:15px;font-weight:600">{{ a.title }}</div>
+              <div style="font-size:12px;color:#667085;margin-top:3px">{{ a.meta }}</div>
+            </div>
+            <span style="font-size:19px;color:{{ a.solid }};display:flex;align-items:center">{{ a.icon }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- COURSES -->
+  <sc-if value="{{ is.courses }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Your courses.</h1>
+          <div style="font-size:13px;color:#667085;margin-top:6px">Fall semester · {{ courseCount }} active courses</div>
+        </div>
+        <button onClick="{{ toggleSearch }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.search }}</button>
+      </div>
+      <sc-if value="{{ searchOpen }}">
+        <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search courses" style="height:46px;border-radius:14px;border:1px solid #EAECF0;background:#fff;padding:0 14px;font-size:15px;outline:0;color:#101828">
+      </sc-if>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ courseTabs }}" as="ct" hint-placeholder-count="2">
+          <button onClick="{{ ct.onClick }}" style="height:32px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ ct.bg }};color:{{ ct.color }};transition:all .2s">{{ ct.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ courseInProgress }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#EEEDFC;border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:22px;color:#5046E5;display:grid">{{ ic.cap }}</span>
+          <div style="flex:1"><div style="font-size:14px;font-weight:700">You're building something great.</div><div style="font-size:11px;color:#667085;margin-top:3px">{{ avgProgress }} average course completion</div></div>
+          <span style="font-size:22px;font-weight:700;color:#5046E5">{{ avgProgress }}</span>
+        </div>
+      </sc-if>
+      <sc-for list="{{ courseList }}" as="c" hint-placeholder-count="3">
+        <button onClick="{{ c.onClick }}" style="border:0;cursor:pointer;text-align:left;background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:12px;color:#101828">
+          <div style="display:flex;align-items:center;gap:14px;width:100%">
+            <span style="width:44px;height:44px;flex:none;border-radius:14px;background:{{ c.tint }};color:{{ c.solid }};display:grid;place-items:center;font-size:21px">{{ c.icon }}</span>
+            <div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ c.name }}</div><div style="font-size:12px;color:#667085;margin-top:2px">{{ c.code }} · {{ c.term }}</div></div>
+            <span style="font-size:17px;color:#667085;display:grid;align-self:flex-start">{{ ic.arrowUR }}</span>
+          </div>
+          <div style="font-size:13px;color:#667085">{{ c.desc }}</div>
+          <div style="width:100%">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px"><span style="color:#667085">{{ c.progLabel }}</span><span style="font-weight:700">{{ c.progRight }}</span></div>
+            <div style="height:6px;border-radius:99px;background:#EAECF0"><div style="height:100%;border-radius:99px;background:{{ c.solid }};width:{{ c.progW }};transition:width .4s"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#667085"><span style="font-size:14px;display:grid">{{ c.footIcon }}</span>{{ c.foot }}</div>
+        </button>
+      </sc-for>
+      <sc-if value="{{ noCourses }}"><div style="padding:24px;text-align:center;font-size:14px;color:#667085">No course matches “{{ query }}”.</div></sc-if>
+      <button onClick="{{ go.exams }}" style="border:0;cursor:pointer;text-align:left;background:#EEEDFC;border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px;color:#101828">
+        <span style="font-size:22px;color:#5046E5;display:grid">{{ ic.cal }}</span>
+        <div style="flex:1"><div style="font-size:14px;font-weight:700">Big dates, less stress.</div><div style="font-size:11px;color:#667085;margin-top:3px">{{ examCount }} upcoming exams · Open Exam Planner</div></div>
+        <span style="font-size:18px;color:#5046E5;display:grid">{{ ic.arrowR }}</span>
+      </button>
+    </div>
+  </sc-if>
+
+  <!-- EXAM PLANNER -->
+  <sc-if value="{{ is.exams }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:10px 18px 0;display:flex;flex-direction:column;gap:16px">
+      <button onClick="{{ back }}" style="align-self:flex-start;border:0;background:none;padding:6px 0;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#5046E5;cursor:pointer"><span style="font-size:16px;display:grid">{{ ic.chevL }}</span>{{ backLabel }}</button>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Ready, not rushed.</h1>
+          <div style="font-size:13px;color:#667085;margin-top:6px">Exam Planner · {{ examCount }} upcoming exams</div>
+        </div>
+        <button onClick="{{ openExamForm }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.cal }}</button>
+      </div>
+      <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:18px;font-weight:700;letter-spacing:-0.01em">{{ cal.title }}</span>
+          <div style="display:flex;gap:4px">
+            <button onClick="{{ cal.prev }}" style="width:36px;height:36px;border:0;background:none;border-radius:10px;font-size:18px;color:#344054;display:grid;place-items:center;cursor:pointer">{{ ic.chevL }}</button>
+            <button onClick="{{ cal.next }}" style="width:36px;height:36px;border:0;background:none;border-radius:10px;font-size:18px;color:#344054;display:grid;place-items:center;cursor:pointer">{{ ic.chevR }}</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center">
+          <span style="font-size:11px;color:#667085;padding:4px 0">M</span><span style="font-size:11px;color:#667085;padding:4px 0">T</span><span style="font-size:11px;color:#667085;padding:4px 0">W</span><span style="font-size:11px;color:#667085;padding:4px 0">T</span><span style="font-size:11px;color:#667085;padding:4px 0">F</span><span style="font-size:11px;color:#667085;padding:4px 0">S</span><span style="font-size:11px;color:#667085;padding:4px 0">S</span>
+          <sc-for list="{{ cal.cells }}" as="d" hint-placeholder-count="35">
+            <div style="display:grid;place-items:center"><span style="width:44px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:{{ d.weight }};background:{{ d.bg }};color:{{ d.color }};border:1.5px solid {{ d.border }}">{{ d.n }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <sc-for list="{{ cal.legend }}" as="lg" hint-placeholder-count="2">
+            <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:#667085"><span style="width:6px;height:6px;border-radius:50%;background:{{ lg.solid }}"></span>{{ lg.name }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <h2 style="margin:4px 0 0;font-size:18px;font-weight:700;letter-spacing:-0.01em">Your next milestones</h2>
+      <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="2">
+        <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+              <span style="padding:4px 10px;border-radius:99px;background:{{ m.tint }};color:{{ m.ink }};font-size:11px;font-weight:600">{{ m.days }} days remaining</span>
+              <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em">{{ m.courseName }}</div>
+              <div style="font-size:12px;color:#667085">{{ m.dateLine }}</div>
+            </div>
+            <div style="position:relative;width:80px;height:80px;flex:none">
+              {{ m.ring }}
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:19px;font-weight:700">{{ m.readyLabel }}</span><span style="font-size:9px;color:#667085">Ready score</span></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span style="color:#667085">{{ m.topicsLabel }}</span><button onClick="{{ m.plan }}" style="border:0;background:none;padding:4px 0;font-size:12px;font-weight:600;color:#5046E5;cursor:pointer">Study plan ↗</button></div>
+          <div style="height:6px;border-radius:99px;background:#EAECF0"><div style="height:100%;border-radius:99px;background:{{ m.solid }};width:{{ m.topicsW }}"></div></div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#667085"><span style="font-size:18px;color:#5046E5;display:grid">{{ ic.sparkles }}</span>A little review today is a calmer exam day.</div>
+    </div>
+  </sc-if>
+
+  <!-- TASKS -->
+  <sc-if value="{{ is.tasks }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">One thing at a time.</h1>
+          <div style="font-size:13px;color:#667085;margin-top:6px">{{ tk.remaining }} remaining · You've got this, {{ userName }}.</div>
+        </div>
+        <button onClick="{{ toggleShowDone }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:{{ tk.filterBg }};box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:{{ tk.filterColor }};cursor:pointer">{{ ic.sliders }}</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ tk.chips }}" as="ch" hint-placeholder-count="3">
+          <button onClick="{{ ch.onClick }}" style="height:32px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ ch.bg }};color:{{ ch.color }};transition:all .2s">{{ ch.label }}</button>
+        </sc-for>
+      </div>
+      <div style="background:#E7F6EE;border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:22px;color:#17B26A;display:grid">{{ ic.party }}</span>
+        <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700">{{ tk.bannerTitle }}</div><div style="font-size:11px;color:#667085;margin-top:3px">You've completed {{ tk.doneToday }} of {{ tk.totalToday }} tasks for today.</div></div>
+        <span style="font-size:22px;font-weight:700;color:#17B26A">{{ tk.doneToday }}/{{ tk.totalToday }}</span>
+      </div>
+
+      <sc-if value="{{ tk.showToday }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:4px"><h2 style="margin:0;font-size:18px;font-weight:700">Today</h2><span style="font-size:12px;font-weight:600;color:#5046E5">Mon, Oct 19</span></div>
+          <sc-for list="{{ tk.today }}" as="t" hint-placeholder-count="3">
+            <div style="position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+              <div style="position:absolute;top:0;right:0;bottom:0;width:130px;display:flex">
+                <button onClick="{{ t.move }}" style="flex:1;border:0;background:#5046E5;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;cursor:pointer"><span style="font-size:20px;display:grid">{{ ic.calClock }}</span>Move</button>
+                <button onClick="{{ t.complete }}" style="flex:1;border:0;background:#17B26A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;cursor:pointer"><span style="font-size:20px;display:grid">{{ ic.check }}</span>Done</button>
+              </div>
+              <div onPointerDown="{{ t.down }}" onPointerUp="{{ t.up }}" style="position:relative;background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px;transform:translateX({{ t.tx }});transition:transform .28s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none">
+                <div style="display:flex;align-items:flex-start;gap:12px">
+                  <button onClick="{{ t.toggle }}" style="width:22px;height:22px;flex:none;margin-top:1px;border-radius:50%;border:1.5px solid {{ t.boxBorder }};background:{{ t.boxBg }};display:grid;place-items:center;color:#fff;font-size:13px;padding:0;cursor:pointer;transition:all .2s">{{ t.checkIcon }}</button>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:15px;font-weight:600;text-decoration:{{ t.deco }};color:{{ t.titleColor }}">{{ t.title }}</div>
+                    <div style="font-size:12px;color:#667085;margin-top:4px">{{ t.sub }}</div>
+                  </div>
+                  <button onClick="{{ t.more }}" style="width:32px;height:24px;flex:none;border:0;background:none;display:grid;place-items:center;font-size:18px;color:#667085;cursor:pointer;padding:0">{{ ic.dots }}</button>
+                </div>
+                <sc-if value="{{ t.hasFoot }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <sc-if value="{{ t.hasPrio }}"><span style="padding:5px 10px;border-radius:8px;background:{{ t.prioBg }};color:{{ t.prioColor }};font-size:11px;font-weight:600">{{ t.prio }}</span></sc-if>
+                    <span style="margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12px;color:#475467"><span style="font-size:13px;display:grid">{{ ic.clock }}</span>{{ t.when }}</span>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:11px;color:#667085">↔ Swipe left to move or complete</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ tk.showUpcoming }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:4px"><h2 style="margin:0;font-size:18px;font-weight:700">Up next</h2><span style="font-size:12px;font-weight:600;color:#5046E5">{{ tk.upCount }} tasks</span></div>
+          <sc-for list="{{ tk.upcoming }}" as="t" hint-placeholder-count="2">
+            <div style="position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+              <div style="position:absolute;top:0;right:0;bottom:0;width:130px;display:flex">
+                <button onClick="{{ t.move }}" style="flex:1;border:0;background:#5046E5;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;cursor:pointer"><span style="font-size:20px;display:grid">{{ ic.calClock }}</span>Today</button>
+                <button onClick="{{ t.complete }}" style="flex:1;border:0;background:#17B26A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;cursor:pointer"><span style="font-size:20px;display:grid">{{ ic.check }}</span>Done</button>
+              </div>
+              <div onPointerDown="{{ t.down }}" onPointerUp="{{ t.up }}" style="position:relative;background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px;transform:translateX({{ t.tx }});transition:transform .28s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none">
+                <div style="display:flex;align-items:flex-start;gap:12px">
+                  <button onClick="{{ t.toggle }}" style="width:22px;height:22px;flex:none;margin-top:1px;border-radius:50%;border:1.5px solid {{ t.boxBorder }};background:{{ t.boxBg }};display:grid;place-items:center;color:#fff;font-size:13px;padding:0;cursor:pointer;transition:all .2s">{{ t.checkIcon }}</button>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:15px;font-weight:600;text-decoration:{{ t.deco }};color:{{ t.titleColor }}">{{ t.title }}</div>
+                    <div style="font-size:12px;color:#667085;margin-top:4px">{{ t.sub }}</div>
+                  </div>
+                  <button onClick="{{ t.more }}" style="width:32px;height:24px;flex:none;border:0;background:none;display:grid;place-items:center;font-size:18px;color:#667085;cursor:pointer;padding:0">{{ ic.dots }}</button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <sc-if value="{{ t.hasPrio }}"><span style="padding:5px 10px;border-radius:8px;background:{{ t.prioBg }};color:{{ t.prioColor }};font-size:11px;font-weight:600">{{ t.prio }}</span></sc-if>
+                  <span style="margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12px;color:#475467"><span style="font-size:13px;display:grid">{{ ic.clock }}</span>{{ t.when }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ tk.hasMore }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#667085;padding:2px 2px 0"><span>{{ tk.moreCount }} more upcoming tasks</span><button onClick="{{ tk.viewAll }}" style="border:0;background:none;padding:6px 0;font-size:12px;font-weight:600;color:#5046E5;cursor:pointer">View all →</button></div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- BUDGET -->
+  <sc-if value="{{ is.budget }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Your money.</h1>
+          <div style="font-size:13px;color:#667085;margin-top:6px">More peace. Less math.</div>
+        </div>
+        <button onClick="{{ openExpenseForm }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.plus }}</button>
+      </div>
+      <div style="background:#5046E5;color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 28px rgba(80,70,229,.28)">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:rgba(255,255,255,.85)">Budget remaining</span><span style="display:flex;align-items:center;gap:4px;font-size:12px;color:rgba(255,255,255,.9)">October <span style="display:grid">{{ ic.chevD }}</span></span></div>
+        <div style="display:flex;align-items:baseline;gap:4px"><span style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{ bud.left0 }}</span><span style="font-size:18px;color:rgba(255,255,255,.6)">{{ bud.cents }}</span></div>
+        <div style="height:6px;border-radius:99px;background:rgba(255,255,255,.25)"><div style="height:100%;border-radius:99px;background:#fff;width:{{ bud.spentW }};transition:width .5s"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.85)"><span>{{ bud.spent0 }} spent of €1,500</span><span style="font-weight:600;color:#fff">{{ bud.leftPct }} left</span></div>
+      </div>
+      <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:700">Monthly spending</span><span style="padding:4px 10px;border-radius:99px;background:#E7F6EE;color:#067647;font-size:11px;font-weight:600">Within budget</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:24px;font-weight:700;letter-spacing:-0.02em">{{ bud.spent0 }}</span><span style="font-size:10px;color:#667085">Cumulative · Oct 1–19</span></div>
+        <div>{{ bud.chart }}</div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#667085"><span>Oct 1</span><span>Oct 7</span><span>Oct 14</span><span>Today</span></div>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:4px"><h2 style="margin:0;font-size:18px;font-weight:700">Where it went</h2><button onClick="{{ toggleAllExp }}" style="border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#5046E5;cursor:pointer">{{ bud.allLabel }}</button></div>
+      <div style="display:flex;gap:3px;height:8px">
+        <sc-for list="{{ bud.cats }}" as="c" hint-placeholder-count="5"><span style="height:100%;border-radius:99px;background:{{ c.solid }};flex:{{ c.flex }};transition:flex .4s"></span></sc-for>
+      </div>
+      <sc-if value="{{ bud.showCats }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ bud.cats }}" as="c" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;padding:7px 0">
+              <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#fff;color:{{ c.solid }};display:grid;place-items:center;font-size:19px;box-shadow:0 1px 2px rgba(16,24,40,.05)">{{ c.icon }}</span>
+              <div style="flex:1"><div style="font-size:14px;font-weight:600">{{ c.name }}</div><div style="font-size:11px;color:#667085;margin-top:2px">{{ c.pct }} of spending</div></div>
+              <span style="font-size:14px;font-weight:700">{{ c.amount }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ bud.showTx }}">
+        <div style="background:#fff;border-radius:22px;padding:6px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+          <sc-for list="{{ bud.txs }}" as="x" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F2F4F7">
+              <span style="width:36px;height:36px;flex:none;border-radius:11px;background:{{ x.tint }};color:{{ x.solid }};display:grid;place-items:center;font-size:17px">{{ x.icon }}</span>
+              <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ x.name }}</div><div style="font-size:11px;color:#667085;margin-top:2px">{{ x.cat }} · {{ x.date }}</div></div>
+              <span style="font-size:14px;font-weight:600">−{{ x.amount }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="background:#E7F6EE;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:13px;color:#101828"><span style="font-size:18px;color:#17B26A;display:grid">{{ ic.sparkles }}</span>{{ bud.perDay }} a day through Oct 31 keeps you on track.</div>
+    </div>
+  </sc-if>
+
+  <!-- AI -->
+  <sc-if value="{{ is.ai }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Your AI assistant.</h1>
+          <div style="font-size:13px;color:#667085;margin-top:6px">A little clarity. A lot less overwhelm.</div>
+        </div>
+        <button onClick="{{ newChat }}" style="width:44px;height:44px;flex:none;border:0;background:none;display:grid;place-items:center;font-size:21px;color:#5046E5;cursor:pointer">{{ ic.edit }}</button>
+      </div>
+      <div style="background:#E7F6EE;border-radius:14px;padding:9px 12px;display:flex;align-items:center;gap:8px;font-size:11px;color:#067647"><span style="font-size:14px;display:grid">{{ ic.link }}</span>Connected to your {{ courseCount }} courses, {{ tk.remaining }} tasks &amp; exam dates</div>
+      <sc-if value="{{ chatEmpty }}">
+        <div style="padding:18px 0 4px">
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">What's on your mind, {{ userName }}?</div>
+          <div style="font-size:14px;color:#667085;margin-top:6px;line-height:1.5">Ask about exams, deadlines, money or how to get started. I can see your schedule.</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ chatHasMsgs }}"><div style="text-align:center;font-size:10px;letter-spacing:.04em;color:#667085">TODAY · 9:41 AM</div></sc-if>
+      <sc-for list="{{ chat }}" as="m" hint-placeholder-count="2">
+        <sc-if value="{{ m.isUser }}">
+          <div style="align-self:flex-end;max-width:84%;background:#EEEDFC;border-radius:20px 20px 6px 20px;padding:12px 16px;font-size:14px;line-height:1.5;white-space:pre-wrap">{{ m.text }}</div>
+        </sc-if>
+        <sc-if value="{{ m.isAi }}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="font-size:15px;color:#5046E5;display:grid">{{ ic.sparkles }}</span><span style="font-weight:700">Coach</span><span style="color:#667085">· Your academic coach</span></div>
+            <div style="font-size:15px;line-height:1.55;white-space:pre-wrap;text-wrap:pretty">{{ m.text }}</div>
+            <sc-if value="{{ m.isPlan }}">
+              <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.05);display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:17px;font-weight:700">Today's game plan</div><div style="font-size:11px;color:#667085;margin-top:3px">Monday, October 19 · 3 focused blocks</div></div><span style="font-size:20px;color:#5046E5;display:grid">{{ ic.calCheck }}</span></div>
+                <sc-for list="{{ planBlocks }}" as="pb" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <span style="width:3px;align-self:stretch;border-radius:2px;background:{{ pb.solid }}"></span>
+                    <span style="width:40px;font-size:13px;font-weight:600;color:#344054">{{ pb.time }}</span>
+                    <div><div style="font-size:14px;font-weight:600">{{ pb.title }}</div><div style="font-size:11px;color:#667085;margin-top:2px">{{ pb.meta }}</div></div>
+                  </div>
+                </sc-for>
+                <div style="font-size:11px;line-height:1.5;color:#667085">Take a 10-minute break after each 50-minute focus sprint. Progress beats perfection.</div>
+                <button onClick="{{ addPlan }}" style="height:48px;border-radius:14px;border:0;background:{{ planBtn.bg }};color:{{ planBtn.color }};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all .2s">{{ planBtn.label }} <span style="font-size:17px;display:grid">{{ planBtn.icon }}</span></button>
+              </div>
+            </sc-if>
+            <div style="display:flex;gap:4px;color:#667085">
+              <button onClick="{{ m.copy }}" style="width:30px;height:30px;border:0;background:none;color:#667085;font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0">{{ ic.copy }}</button>
+              <button onClick="{{ m.up }}" style="width:30px;height:30px;border:0;background:none;color:{{ m.upColor }};font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0">{{ ic.thumbUp }}</button>
+              <button onClick="{{ m.down }}" style="width:30px;height:30px;border:0;background:none;color:{{ m.downColor }};font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0">{{ ic.thumbDown }}</button>
+            </div>
+          </div>
+        </sc-if>
+      </sc-for>
+      <sc-if value="{{ loading }}">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#667085"><span style="font-size:15px;color:#5046E5;display:grid">{{ ic.sparkles }}</span><span style="display:flex;gap:4px">{{ typingDots }}</span></div>
+      </sc-if>
+      <sc-if value="{{ showSugs }}">
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#667085">KEEP THE MOMENTUM</div>
+          <sc-for list="{{ sugs }}" as="sg" hint-placeholder-count="3">
+            <button onClick="{{ sg.onClick }}" style="border:0;cursor:pointer;background:#fff;border-radius:14px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#101828;text-align:left;box-shadow:0 1px 2px rgba(16,24,40,.04)">{{ sg.label }}<span style="font-size:15px;color:#5046E5;display:grid">{{ ic.arrowUR }}</span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="height:70px;flex:none"></div>
+    </div>
+  </sc-if>
+
+  <!-- PROFILE -->
+  <sc-if value="{{ is.profile }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button onClick="{{ back }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.arrowL }}</button>
+        <div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Your profile.</h1><div style="font-size:13px;color:#667085;margin-top:3px">Make student life work for you.</div></div>
+      </div>
+      <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;align-items:center;gap:16px">
+        <span style="width:64px;height:64px;flex:none;border-radius:18px;background:#E3E1FB;color:#3A31C4;display:grid;place-items:center;font-size:26px;font-weight:700">{{ initial }}</span>
+        <div style="flex:1;min-width:0"><div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">{{ userName }}</div><div style="font-size:12px;color:#667085;margin-top:3px">{{ email }}</div><div style="font-size:12px;font-weight:600;color:#5046E5;margin-top:3px">Computer Science · Year 2</div></div>
+        <span style="font-size:19px;color:#5046E5;display:grid">{{ ic.edit }}</span>
+      </div>
+      <sc-if value="{{ streaks }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ go.progress }}" style="border:0;cursor:pointer;text-align:left;background:#E7F6EE;border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px;color:#101828">
+          <span style="font-size:24px;color:#F79009;display:grid">{{ ic.flame }}</span>
+          <div style="flex:1"><div style="font-size:14px;font-weight:700">7-day streak. Keep it going.</div><div style="font-size:11px;color:#067647;margin-top:3px">78% on track this week · 18.5 study hrs</div></div>
+          <span style="font-size:17px;color:#067647;display:grid">{{ ic.chevR }}</span>
+        </button>
+      </sc-if>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#667085;margin-top:4px">YOUR STUDENT LIFE</div>
+      <div style="background:#fff;border-radius:20px;padding:4px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;gap:14px;padding:13px 0"><span style="font-size:20px;color:#5046E5;display:grid">{{ ic.book }}</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Academic preferences</div><div style="font-size:11px;color:#667085;margin-top:2px">{{ courseCount }} courses · Fall semester</div></div><span style="font-size:17px;color:#667085;display:grid">{{ ic.chevR }}</span></div>
+        <button onClick="{{ go.progress }}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;gap:14px;padding:13px 0;color:#101828"><span style="font-size:20px;color:#5046E5;display:grid">{{ ic.clock }}</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Study goals</div><div style="font-size:11px;color:#667085;margin-top:2px">24 hours / week · 50-minute focus sprints</div></div><span style="font-size:17px;color:#667085;display:grid">{{ ic.chevR }}</span></button>
+        <div style="display:flex;align-items:center;gap:14px;padding:13px 0"><span style="font-size:20px;color:#5046E5;display:grid">{{ ic.bell }}</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Smart reminders</div><div style="font-size:11px;color:#667085;margin-top:2px">Deadlines, exams &amp; daily study plan</div></div>
+          <button onClick="{{ toggleReminders }}" style="width:40px;height:24px;border-radius:99px;border:0;padding:3px;background:{{ rem.bg }};cursor:pointer;display:flex;justify-content:{{ rem.justify }};transition:background .2s"><span style="width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)"></span></button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.05em;color:#667085;margin-top:4px"><span>APPEARANCE</span><span style="font-weight:400;letter-spacing:0">{{ appearanceLabel }}</span></div>
+      <div style="background:#fff;border-radius:20px;padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+        <sc-for list="{{ appearance }}" as="ap" hint-placeholder-count="3">
+          <button onClick="{{ ap.onClick }}" style="border:0;border-radius:14px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;cursor:pointer;background:{{ ap.bg }};color:{{ ap.color }}"><span style="font-size:18px;display:grid">{{ ap.icon }}</span>{{ ap.label }}</button>
+        </sc-for>
+      </div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#667085;margin-top:4px">ACCOUNT &amp; SUPPORT</div>
+      <div style="background:#fff;border-radius:20px;padding:4px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;gap:14px;padding:13px 0"><span style="font-size:20px;color:#5046E5;display:grid">{{ ic.shield }}</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Account &amp; privacy</div><div style="font-size:11px;color:#667085;margin-top:2px">Password, security &amp; your data</div></div><span style="font-size:17px;color:#667085;display:grid">{{ ic.chevR }}</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:13px 0"><span style="font-size:20px;color:#5046E5;display:grid">{{ ic.chat }}</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Help &amp; feedback</div><div style="font-size:11px;color:#667085;margin-top:2px">We're on your team</div></div><span style="font-size:17px;color:#667085;display:grid">{{ ic.chevR }}</span></div>
+      </div>
+      <button onClick="{{ signOut }}" style="align-self:center;border:0;background:none;padding:10px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#344054;cursor:pointer"><span style="font-size:16px;display:grid">{{ ic.logout }}</span>Sign out</button>
+    </div>
+  </sc-if>
+
+  <!-- PROGRESS (new) -->
+  <sc-if value="{{ is.progress }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button onClick="{{ back }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.arrowL }}</button>
+        <div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Your progress.</h1><div style="font-size:13px;color:#667085;margin-top:3px">Small wins, adding up.</div></div>
+      </div>
+      <div style="background:#E7F6EE;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:24px;color:#F79009">{{ ic.flame }}</span>
+          <div style="flex:1"><div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">7-day streak</div><div style="font-size:12px;color:#067647;margin-top:2px">Best so far: 12 days</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">
+          <sc-for list="{{ streakDays }}" as="sd" hint-placeholder-count="7">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <span style="width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;background:{{ sd.bg }};color:{{ sd.color }};border:1.5px dashed {{ sd.border }}">{{ sd.icon }}</span>
+              <span style="font-size:11px;color:#067647;font-weight:{{ sd.weight }}">{{ sd.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;color:#067647">Study for 20 minutes today to make it 8.</div>
+      </div>
+      <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:700">Study hours</span><span style="font-size:12px;color:#667085">Last 7 days</span></div>
+        <div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:28px;font-weight:700;letter-spacing:-0.02em">18.5</span><span style="font-size:13px;color:#667085">of 24 hrs goal</span></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:120px;align-items:end">
+          <sc-for list="{{ hoursBars }}" as="hb" hint-placeholder-count="7">
+            <div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px">
+              <span style="font-size:10px;color:#667085">{{ hb.v }}</span>
+              <span style="width:100%;border-radius:8px;background:{{ hb.bg }};height:{{ hb.h }}"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center;font-size:11px;color:#667085;margin-top:-6px"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)"><div style="font-size:12px;color:#667085">On track</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">78%</div><div style="font-size:11px;color:#067647;margin-top:4px">+6% vs last week</div></div>
+        <div style="background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)"><div style="font-size:12px;color:#667085">Tasks completed</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">{{ tasksDoneTotal }}</div><div style="font-size:11px;color:#667085;margin-top:4px">This week</div></div>
+        <div style="background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)"><div style="font-size:12px;color:#667085">Focus sprints</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">14</div><div style="font-size:11px;color:#667085;margin-top:4px">50 min each</div></div>
+        <div style="background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)"><div style="font-size:12px;color:#667085">Avg. ready score</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">{{ avgReady }}</div><div style="font-size:11px;color:#667085;margin-top:4px">Across {{ examCount }} exams</div></div>
+      </div>
+      <div style="background:#EEEDFC;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start">
+        <span style="font-size:19px;color:#5046E5;display:grid;margin-top:1px">{{ ic.sparkles }}</span>
+        <div style="font-size:13px;line-height:1.5;color:#101828;text-wrap:pretty">You do your best work between 14:00 and 18:00. Your plans now put hard topics in that window.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- NOTIFICATIONS (new) -->
+  <sc-if value="{{ is.notifications }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button onClick="{{ back }}" style="width:44px;height:44px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.arrowL }}</button>
+        <div style="flex:1"><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">Heads up.</h1><div style="font-size:13px;color:#667085;margin-top:3px">Only what matters. Nothing more.</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#667085">TODAY</span>
+        <button onClick="{{ markRead }}" style="border:0;background:none;padding:4px 0;font-size:12px;font-weight:600;color:#5046E5;cursor:pointer">Mark all as read</button>
+      </div>
+      <sc-for list="{{ notifToday }}" as="n" hint-placeholder-count="3">
+        <button onClick="{{ n.onClick }}" style="border:0;cursor:pointer;text-align:left;background:#fff;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start;color:#101828;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 12px rgba(16,24,40,.04)">
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{ n.tint }};color:{{ n.solid }};display:grid;place-items:center;font-size:19px">{{ n.icon }}</span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700">{{ n.title }}</span><span style="font-size:11px;color:#98A2B3;flex:none">{{ n.time }}</span></div>
+            <div style="font-size:12px;line-height:1.5;color:#667085;margin-top:3px">{{ n.text }}</div>
+          </div>
+          <sc-if value="{{ n.unread }}"><span style="width:8px;height:8px;flex:none;border-radius:50%;background:#5046E5;margin-top:6px"></span></sc-if>
+        </button>
+      </sc-for>
+      <span style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#667085;margin-top:6px">EARLIER</span>
+      <sc-for list="{{ notifEarlier }}" as="n" hint-placeholder-count="3">
+        <button onClick="{{ n.onClick }}" style="border:0;cursor:pointer;text-align:left;background:rgba(255,255,255,.6);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start;color:#101828">
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{ n.tint }};color:{{ n.solid }};display:grid;place-items:center;font-size:19px">{{ n.icon }}</span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700">{{ n.title }}</span><span style="font-size:11px;color:#98A2B3;flex:none">{{ n.time }}</span></div>
+            <div style="font-size:12px;line-height:1.5;color:#667085;margin-top:3px">{{ n.text }}</div>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <!-- SIGN IN -->
+  <sc-if value="{{ is.signin }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:15px;font-weight:800;letter-spacing:-0.02em">StudentOS</div>
+      <div style="background:#EEEDFC;border-radius:24px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10px;font-weight:700;letter-spacing:.06em;color:#5046E5">YOUR DAILY EDGE</span><span style="font-size:16px;color:#5046E5;display:grid">{{ ic.sparkles }}</span></div>
+        <sc-if value="{{ slide.s0 }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:700">A calmer kind of busy.</span><span style="padding:3px 8px;border-radius:99px;background:#E7F6EE;color:#067647;font-size:9px;font-weight:700">AI PLAN</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="width:3px;height:30px;border-radius:2px;background:#5046E5"></span><div style="flex:1"><div style="font-size:12px;font-weight:600">Machine Learning</div><div style="font-size:10px;color:#667085;margin-top:2px">14:00 · 2 hours of focused progress</div></div><span style="font-size:18px;color:#5046E5;display:grid">{{ ic.checkCircle }}</span></div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#667085"><span style="color:#17B26A;display:grid;font-size:13px">{{ ic.wallet }}</span>Deadlines sorted. Budget in balance.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ slide.s1 }}">
+          <div style="background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px">
+            <div style="position:relative;width:64px;height:64px;flex:none">{{ slideRing }}<div style="position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700">74%</div></div>
+            <div><div style="font-size:11px;font-weight:600;color:#5046E5">7 days remaining</div><div style="font-size:15px;font-weight:700;margin-top:3px">Data Science exam</div><div style="font-size:10px;color:#667085;margin-top:2px">7 of 10 topics revised</div></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ slide.s2 }}">
+          <div style="background:#5046E5;color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:11px;color:rgba(255,255,255,.85)">Budget remaining</span>
+            <span style="font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1">€420<span style="font-size:14px;opacity:.6">.00</span></span>
+            <span style="height:5px;border-radius:99px;background:rgba(255,255,255,.25)"><span style="display:block;height:100%;width:72%;border-radius:99px;background:#fff"></span></span>
+          </div>
+        </sc-if>
+        <div style="text-align:center"><div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">{{ slide.title }}</div><div style="font-size:12px;line-height:1.5;color:#667085;margin-top:6px">{{ slide.text }}</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <button onClick="{{ slide.prev }}" style="width:32px;height:32px;border:0;background:none;font-size:16px;color:#344054;display:grid;place-items:center;cursor:pointer">{{ ic.chevL }}</button>
+          <div style="display:flex;gap:4px"><sc-for list="{{ slide.dots }}" as="sdt" hint-placeholder-count="3"><span style="height:5px;border-radius:99px;width:{{ sdt.w }};background:{{ sdt.bg }};transition:all .3s"></span></sc-for></div>
+          <button onClick="{{ slide.next }}" style="width:32px;height:32px;border:0;background:none;font-size:16px;color:#5046E5;display:grid;place-items:center;cursor:pointer">{{ ic.chevR }}</button>
+        </div>
+      </div>
+      <div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">Welcome back 👋</div><div style="font-size:12px;color:#667085;margin-top:4px">Your next small win starts here.</div></div>
+      <button onClick="{{ signIn }}" style="height:50px;border-radius:14px;border:1px solid #EAECF0;background:#fff;font-size:15px;font-weight:600;color:#101828;cursor:pointer">Continue with Google</button>
+      <div style="display:flex;align-items:center;gap:12px;font-size:11px;color:#667085"><span style="flex:1;height:1px;background:#EAECF0"></span>or continue with email<span style="flex:1;height:1px;background:#EAECF0"></span></div>
+      <div style="display:flex;flex-direction:column;gap:7px"><label style="font-size:12px;font-weight:600">Email address</label><input value="{{ emailIn }}" onChange="{{ onEmail }}" placeholder="you@university.edu" style="height:50px;border-radius:14px;border:1px solid {{ emailBorder }};background:#fff;padding:0 16px;font-size:14px;outline:0;color:#101828"></div>
+      <div style="display:flex;flex-direction:column;gap:7px"><label style="font-size:12px;font-weight:600">Password</label>
+        <div style="position:relative"><input type="{{ pwType }}" value="{{ pwIn }}" onChange="{{ onPw }}" placeholder="Enter your password" style="width:100%;height:50px;border-radius:14px;border:1px solid #EAECF0;background:#fff;padding:0 48px 0 16px;font-size:14px;outline:0;color:#101828"><button onClick="{{ togglePw }}" style="position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;background:none;font-size:18px;color:#475467;display:grid;place-items:center;cursor:pointer">{{ pwIcon }}</button></div>
+      </div>
+      <button onClick="{{ forgot }}" style="align-self:flex-end;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#5046E5;cursor:pointer">Forgot password?</button>
+      <button onClick="{{ signIn }}" style="height:52px;border-radius:14px;border:0;background:#5046E5;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Sign in <span style="font-size:17px;display:grid">{{ ic.arrowR }}</span></button>
+      <div style="text-align:center;font-size:13px;color:#667085">New here? <button onClick="{{ go.signup }}" style="border:0;background:none;padding:0;font-size:13px;font-weight:600;color:#5046E5;cursor:pointer">Create an account</button></div>
+    </div>
+  </sc-if>
+
+  <!-- SIGN UP -->
+  <sc-if value="{{ is.signup }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px 18px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <button onClick="{{ go.signin }}" style="width:44px;height:44px;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);display:grid;place-items:center;font-size:20px;color:#101828;cursor:pointer">{{ ic.arrowL }}</button>
+        <span style="font-size:15px;font-weight:800;letter-spacing:-0.02em">StudentOS</span>
+      </div>
+      <span style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#E7F6EE;color:#067647;font-size:10px;font-weight:700;letter-spacing:.05em"><span style="font-size:13px;display:grid">{{ ic.sparkles }}</span>A FRESH START</span>
+      <div><div style="font-size:31px;font-weight:700;letter-spacing:-0.03em;line-height:1.12">Big semester.<br>You've got backup.</div><div style="font-size:13px;line-height:1.5;color:#667085;margin-top:10px">Create your account. Turn the overwhelm into one doable next step.</div></div>
+      <button onClick="{{ createAccount }}" style="height:50px;border-radius:14px;border:1px solid #EAECF0;background:#fff;font-size:15px;font-weight:600;color:#101828;cursor:pointer">Continue with Google</button>
+      <div style="display:flex;align-items:center;gap:12px;font-size:11px;color:#667085"><span style="flex:1;height:1px;background:#EAECF0"></span>or continue with email<span style="flex:1;height:1px;background:#EAECF0"></span></div>
+      <div style="display:flex;flex-direction:column;gap:7px"><label style="font-size:12px;font-weight:600">Your name</label><input value="{{ nameIn }}" onChange="{{ onName }}" placeholder="What should we call you?" style="height:50px;border-radius:14px;border:1px solid #EAECF0;background:#fff;padding:0 16px;font-size:14px;outline:0;color:#101828"></div>
+      <div style="display:flex;flex-direction:column;gap:7px"><label style="font-size:12px;font-weight:600">Email address</label><input value="{{ emailIn }}" onChange="{{ onEmail }}" placeholder="you@university.edu" style="height:50px;border-radius:14px;border:1px solid #EAECF0;background:#fff;padding:0 16px;font-size:14px;outline:0;color:#101828"></div>
+      <div style="display:flex;flex-direction:column;gap:7px"><label style="font-size:12px;font-weight:600">Create a password</label>
+        <div style="position:relative"><input type="{{ pwType }}" value="{{ pwIn }}" onChange="{{ onPw }}" placeholder="Make it a strong one" style="width:100%;height:50px;border-radius:14px;border:1px solid #EAECF0;background:#fff;padding:0 48px 0 16px;font-size:14px;outline:0;color:#101828"><button onClick="{{ togglePw }}" style="position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;background:none;font-size:18px;color:#475467;display:grid;place-items:center;cursor:pointer">{{ pwIcon }}</button></div>
+        <div style="font-size:11px;color:{{ pwHintColor }}">{{ pwHint }}</div>
+      </div>
+      <div style="font-size:11px;line-height:1.6;color:#667085">By creating an account, you agree to our <span style="font-weight:600;color:#5046E5">Terms of Service</span> and <span style="font-weight:600;color:#5046E5">Privacy Policy</span>.</div>
+      <button onClick="{{ createAccount }}" style="height:52px;border-radius:14px;border:0;background:#5046E5;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Create my account <span style="font-size:17px;display:grid">{{ ic.arrowR }}</span></button>
+      <div style="text-align:center;font-size:13px;color:#667085">Already have an account? <button onClick="{{ go.signin }}" style="border:0;background:none;padding:0;font-size:13px;font-weight:600;color:#5046E5;cursor:pointer">Sign in</button></div>
+      <div style="background:#EEEDFC;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;margin-top:6px">
+        <span style="width:36px;height:36px;flex:none;border-radius:11px;background:#fff;color:#5046E5;display:grid;place-items:center;font-size:18px">{{ ic.shield }}</span>
+        <div><div style="font-size:13px;font-weight:700">Your life. Your pace. Your data.</div><div style="font-size:11px;color:#667085;margin-top:2px">Start free. Personalize your courses and goals next.</div></div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+<!-- SPLASH -->
+<sc-if value="{{ is.splash }}" hint-placeholder-val="{{ false }}">
+  <button onClick="{{ go.signin }}" style="position:absolute;inset:0;z-index:36;border:0;background:#F6F7FB;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;color:#101828">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+      <div style="font-size:46px;font-weight:800;letter-spacing:-0.04em;line-height:1">StudentOS</div>
+      <div style="font-size:14px;line-height:1.5;color:#667085">A little clarity.<br>A lot less overwhelm.</div>
+      <div style="display:flex;gap:6px;margin-top:22px">{{ splashDots }}</div>
+      <div style="font-size:11px;color:#98A2B3;margin-top:6px">Making room for your next big thing.</div>
+    </div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#5046E5">LESS STRESS. MORE STUDENT LIFE.</div>
+  </button>
+</sc-if>
+
+<!-- Chat input -->
+<sc-if value="{{ is.ai }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:14px;right:14px;bottom:98px;z-index:25;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #EAECF0;border-radius:18px;padding:6px 6px 6px 12px;box-shadow:0 6px 20px rgba(16,24,40,.08)">
+    <span style="font-size:18px;color:#667085;display:grid">{{ ic.clip }}</span>
+    <input value="{{ chatInput }}" onChange="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Ask anything. We're a team." style="flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;height:38px;color:#101828">
+    <button onClick="{{ sendChat }}" style="width:36px;height:36px;flex:none;border-radius:11px;border:0;background:{{ sendBg }};color:#fff;display:grid;place-items:center;font-size:17px;cursor:pointer;transition:background .2s">{{ ic.arrowUp }}</button>
+  </div>
+</sc-if>
+
+<!-- Nav + FAB -->
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+  <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:38;background:rgba(16,24,40,.45);opacity:{{ sh.o }};pointer-events:{{ sh.pe }};transition:opacity .25s"></div>
+  <div style="position:absolute;left:16px;right:16px;bottom:104px;z-index:41;background:#fff;border-radius:26px;padding:22px 20px 20px;box-shadow:0 20px 50px rgba(16,24,40,.22);opacity:{{ sh.o }};transform:translateY({{ sh.y }}) scale({{ sh.s }});transform-origin:50% 100%;pointer-events:{{ sh.pe }};transition:opacity .22s, transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <sc-if value="{{ sh.isForm }}"><button onClick="{{ sh.toMenu }}" style="width:32px;height:32px;flex:none;margin-left:-6px;border:0;background:none;font-size:20px;color:#101828;display:grid;place-items:center;cursor:pointer">{{ ic.arrowL }}</button></sc-if>
+      <div style="flex:1"><div style="font-size:21px;font-weight:700;letter-spacing:-0.02em">{{ sh.title }}</div><div style="font-size:12px;color:#667085;margin-top:4px">{{ sh.sub }}</div></div>
+      <button onClick="{{ closeSheet }}" style="width:32px;height:32px;flex:none;border:0;background:none;font-size:20px;color:#475467;display:grid;place-items:center;cursor:pointer">{{ ic.x }}</button>
+    </div>
+    <sc-if value="{{ sh.isMenu }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ sh.menu }}" as="mi" hint-placeholder-count="4">
+          <button onClick="{{ mi.onClick }}" style="border:0;cursor:pointer;text-align:left;background:#F6F7FB;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px;color:#101828">
+            <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#EEEDFC;color:#5046E5;display:grid;place-items:center;font-size:19px">{{ mi.icon }}</span>
+            <div style="flex:1"><div style="font-size:15px;font-weight:700">{{ mi.label }}</div><div style="font-size:12px;color:#667085;margin-top:2px">{{ mi.sub }}</div></div>
+            <span style="font-size:17px;color:#667085;display:grid">{{ ic.chevR }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sh.isTask }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <input value="{{ f.title }}" onChange="{{ f.onTitle }}" placeholder="e.g. Revise chapter 4" style="height:50px;border-radius:14px;border:1px solid #EAECF0;background:#F6F7FB;padding:0 16px;font-size:15px;outline:0;color:#101828">
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ f.courseChips }}" as="cc" hint-placeholder-count="4"><button onClick="{{ cc.onClick }}" style="height:34px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ cc.bg }};color:{{ cc.color }}">{{ cc.label }}</button></sc-for></div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ f.whenChips }}" as="wc" hint-placeholder-count="3"><button onClick="{{ wc.onClick }}" style="height:34px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ wc.bg }};color:{{ wc.color }}">{{ wc.label }}</button></sc-for></div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ f.prioChips }}" as="pc" hint-placeholder-count="3"><button onClick="{{ pc.onClick }}" style="height:34px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ pc.bg }};color:{{ pc.color }}">{{ pc.label }}</button></sc-for></div>
+        <button onClick="{{ f.submitTask }}" style="height:50px;border-radius:14px;border:0;background:{{ f.taskBtn }};color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s">Add task</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sh.isExpense }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:baseline;justify-content:center;gap:2px"><span style="font-size:34px;font-weight:700;color:#98A2B3">€</span><input value="{{ f.amount }}" onChange="{{ f.onAmount }}" inputmode="decimal" placeholder="0" style="width:160px;border:0;outline:0;background:none;font-size:48px;font-weight:800;letter-spacing:-0.03em;color:#101828"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ f.catChips }}" as="ec" hint-placeholder-count="5"><button onClick="{{ ec.onClick }}" style="height:34px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ ec.bg }};color:{{ ec.color }}">{{ ec.label }}</button></sc-for></div>
+        <input value="{{ f.note }}" onChange="{{ f.onNote }}" placeholder="What was it? (optional)" style="height:48px;border-radius:14px;border:1px solid #EAECF0;background:#F6F7FB;padding:0 16px;font-size:14px;outline:0;color:#101828">
+        <button onClick="{{ f.submitExpense }}" style="height:50px;border-radius:14px;border:0;background:{{ f.expBtn }};color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s">Add expense</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sh.isCourse }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <input value="{{ f.cname }}" onChange="{{ f.onCname }}" placeholder="Course name, e.g. Computer Vision" style="height:50px;border-radius:14px;border:1px solid #EAECF0;background:#F6F7FB;padding:0 16px;font-size:15px;outline:0;color:#101828">
+        <input value="{{ f.ccode }}" onChange="{{ f.onCcode }}" placeholder="Course code (optional)" style="height:48px;border-radius:14px;border:1px solid #EAECF0;background:#F6F7FB;padding:0 16px;font-size:14px;outline:0;color:#101828">
+        <button onClick="{{ f.submitCourse }}" style="height:50px;border-radius:14px;border:0;background:{{ f.courseBtn }};color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s">Add course</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sh.isExam }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:12px;font-weight:600;color:#344054">Which course?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ f.examCourseChips }}" as="xc" hint-placeholder-count="3"><button onClick="{{ xc.onClick }}" style="height:34px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ xc.bg }};color:{{ xc.color }}">{{ xc.label }}</button></sc-for></div>
+        <div style="font-size:12px;font-weight:600;color:#344054">When is it?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ f.examWhenChips }}" as="xw" hint-placeholder-count="4"><button onClick="{{ xw.onClick }}" style="height:34px;padding:0 12px;border-radius:99px;border:0;font-size:12px;font-weight:600;cursor:pointer;background:{{ xw.bg }};color:{{ xw.color }}">{{ xw.label }}</button></sc-for></div>
+        <button onClick="{{ f.submitExam }}" style="height:50px;border-radius:14px;border:0;background:#5046E5;color:#fff;font-size:15px;font-weight:600;cursor:pointer">Add exam</button>
+      </div>
+    </sc-if>
+  </div>
+
+  <button onClick="{{ toggleSheet }}" style="position:absolute;left:50%;bottom:72px;z-index:42;width:52px;height:52px;margin-left:-26px;border-radius:16px;border:0;background:#5046E5;color:#fff;display:grid;place-items:center;font-size:24px;cursor:pointer;box-shadow:0 10px 22px rgba(80,70,229,.35)"><span style="display:grid;transform:rotate({{ sh.rot }});transition:transform .3s cubic-bezier(.2,.8,.2,1)">{{ ic.plus }}</span></button>
+  <div style="position:absolute;left:0;right:0;bottom:0;z-index:30;height:64px;padding:0 6px;background:rgba(246,247,251,.94);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(5,1fr)">
+    <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+      <button onClick="{{ tb.onClick }}" style="border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:{{ tb.color }}">
+        <span style="font-size:22px;display:grid">{{ tb.icon }}</span>
+        <span style="font-size:10px;font-weight:{{ tb.weight }}">{{ tb.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+<!-- Toast -->
+<div style="position:absolute;top:14px;left:50%;z-index:60;transform:translate(-50%,{{ toast.y }});opacity:{{ toast.o }};transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;background:#101828;color:#fff;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px rgba(16,24,40,.25)">{{ toast.msg }}</div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;460px&quot;,&quot;height&quot;:&quot;940px&quot;},&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;splash&quot;,&quot;signin&quot;,&quot;signup&quot;,&quot;home&quot;,&quot;courses&quot;,&quot;exams&quot;,&quot;tasks&quot;,&quot;budget&quot;,&quot;ai&quot;,&quot;profile&quot;,&quot;progress&quot;,&quot;notifications&quot;,&quot;quickadd&quot;,&quot;addtask&quot;,&quot;addexpense&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;streaks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;liveAI&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const h = React.createElement;
+const P = '#5046E5', INK = '#101828';
+const C = {
+  indigo: { solid: '#5046E5', tint: '#EEEDFC', ink: '#3A31C4' },
+  green: { solid: '#17B26A', tint: '#E7F6EE', ink: '#067647' },
+  orange: { solid: '#F79009', tint: '#FEF0DB', ink: '#B54708' },
+  blue: { solid: '#6E8FF0', tint: '#EAF0FE', ink: '#3355C8' },
+  lilac: { solid: '#B98BE8', tint: '#F4ECFC', ink: '#7A45B8' },
+  pink: { solid: '#EE6BA6', tint: '#FDEBF3', ink: '#B4246A' },
+  gray: { solid: '#98A2B3', tint: '#F2F4F7', ink: '#475467' },
+};
+const PATHS = {
+  home: ['M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],
+  book: ['M2.5 5.5c3-1.3 6.3-1.3 9.5 1 3.2-2.3 6.5-2.3 9.5-1V19c-3-1.3-6.3-1.3-9.5 1-3.2-2.3-6.5-2.3-9.5-1z', 'M12 6.5V20'],
+  checkCircle: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'm8.5 12 2.5 2.5 4.5-5'],
+  wallet: ['M3.5 7A2 2 0 0 1 5.5 5h12a1 1 0 0 1 1 1v2', 'M3.5 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-14a2 2 0 0 1-2-2', 'M16 14h2'],
+  sparkles: ['M10 3.5l1.8 4.9 4.9 1.8-4.9 1.8L10 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z', 'M18 3v4', 'M16 5h4', 'M18.5 15.5v4', 'M16.5 17.5h4'],
+  bell: ['M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9', 'M10.3 20.5a1.9 1.9 0 0 0 3.4 0'],
+  plus: ['M12 5v14', 'M5 12h14'],
+  x: ['M6 6l12 12', 'M18 6 6 18'],
+  search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'm20 20-4-4'],
+  sliders: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', 'M9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  arrowUR: ['M7 17 17 7', 'M8 7h9v9'],
+  arrowR: ['M5 12h14', 'm13 6 6 6-6 6'],
+  arrowL: ['M19 12H5', 'm11 6-6 6 6 6'],
+  arrowUp: ['M12 19V5', 'm5.5 11.5 6.5-6.5 6.5 6.5'],
+  chevL: ['m15 6-6 6 6 6'], chevR: ['m9 6 6 6-6 6'], chevD: ['m6 9 6 6 6-6'],
+  cal: ['M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z', 'M4 10h16', 'M8 3v4', 'M16 3v4'],
+  calCheck: ['M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z', 'M4 10h16', 'M8 3v4', 'M16 3v4', 'm9 15 2 2 4-4'],
+  calClock: ['M20 11V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5', 'M4 10h16', 'M8 3v4', 'M16 3v4', 'M17 22a5 5 0 1 0 0-10 5 5 0 0 0 0 10z', 'M17 15.5V17l1 1'],
+  clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7v5l3 2'],
+  flame: ['M12 3c1 3.4 6 5.4 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4.2 2.6-5.3.2 2 1 3.2 2.4 3.5-.5-3.4 0-6.6 1-9.2z'],
+  cap: ['M2 9.5 12 5l10 4.5L12 14z', 'M6 11.5V16c3.5 2.3 8.5 2.3 12 0v-4.5', 'M22 9.5V14'],
+  cpu: ['M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M9.5 9.5h5v5h-5z', 'M9 2v3', 'M15 2v3', 'M9 19v3', 'M15 19v3', 'M2 9h3', 'M2 15h3', 'M19 9h3', 'M19 15h3'],
+  chart: ['M4 4v16h16', 'm7.5 15 3.5-4 3 3 5-6'],
+  phone: ['M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M11 18h2'],
+  code: ['m9 8-4 4 4 4', 'm15 8 4 4-4 4'],
+  edit: ['M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5', 'M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4z'],
+  link: ['M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1', 'M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],
+  copy: ['M10 8h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z', 'M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'],
+  thumbUp: ['M7 10v11', 'M7 10l4-7a2 2 0 0 1 2.5 2.2L13 9h5.5a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.1 20H7', 'M3 10h4v11H3z'],
+  clip: ['M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L15.5 7.6'],
+  eye: ['M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  eyeOff: ['M3 3l18 18', 'M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.8', 'M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 0 0 5.4-1.6', 'M9.9 9.9a3 3 0 0 0 4.2 4.2'],
+  shield: ['M12 3 4.5 6v6c0 4.8 3.3 7.8 7.5 9 4.2-1.2 7.5-4.2 7.5-9V6z', 'm9 12 2 2 4-4'],
+  chat: ['M21 12a8.5 8.5 0 0 1-12.5 7.5L3.5 21l1.4-4.6A8.5 8.5 0 1 1 21 12z'],
+  logout: ['M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4', 'm15 16 4-4-4-4', 'M19 12H9'],
+  sun: ['M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M12 2.5v2', 'M12 19.5v2', 'M5.3 5.3l1.4 1.4', 'M17.3 17.3l1.4 1.4', 'M2.5 12h2', 'M19.5 12h2', 'M5.3 18.7l1.4-1.4', 'M17.3 6.7l1.4-1.4'],
+  moon: ['M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'],
+  bus: ['M6 4h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M4 11h16', 'M8 18v2', 'M16 18v2', 'M8 14.5h.01', 'M16 14.5h.01'],
+  fork: ['M7 3v8', 'M4.5 3v5a2.5 2.5 0 0 0 5 0V3', 'M7 11v10', 'M17 21V3c-2 1-3.5 3.5-3.5 7h3.5'],
+  ticket: ['M3 8V6h18v2a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v0H3v-2a2 2 0 0 0 0-4V9.5', 'M10 9v6', 'M14 9v6'],
+  party: ['M4 20 8.5 8l7.5 7.5z', 'M14 4.5l.8 1.6', 'M19.5 9.5l1.6-.8', 'M17.5 3.5l-1 2.5', 'M20.5 14l-2.4-.6', 'M11 3.5l.4 1.5'],
+  check: ['m5 12.5 4.5 4.5L19 7'],
+  bolt: ['M13 3 5 13.5h6L10 21l8-10.5h-6z'],
+};
+function I(name, opts) {
+  opts = opts || {};
+  if (name === 'dots') return h('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'currentColor' }, h('circle', { cx: 5, cy: 12, r: 1.8 }), h('circle', { cx: 12, cy: 12, r: 1.8 }), h('circle', { cx: 19, cy: 12, r: 1.8 }));
+  if (name === 'thumbDown') return h('span', { style: { display: 'grid', transform: 'rotate(180deg)' } }, I('thumbUp'));
+  return h('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: opts.sw || 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }, ...(PATHS[name] || []).map((d, i) => h('path', { d, key: i })));
+}
+function ring(pct, size, sw, color, track) {
+  const r = (size - sw) / 2, c = 2 * Math.PI * r;
+  return h('svg', { width: size, height: size, style: { transform: 'rotate(-90deg)', display: 'block' } },
+    h('circle', { cx: size / 2, cy: size / 2, r, fill: 'none', stroke: track || '#EAECF0', strokeWidth: sw }),
+    h('circle', { cx: size / 2, cy: size / 2, r, fill: 'none', stroke: color, strokeWidth: sw, strokeLinecap: 'round', strokeDasharray: c, strokeDashoffset: c * (1 - Math.max(0, Math.min(100, pct)) / 100), style: { transition: 'stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)' } }));
+}
+function lineChart(vals, w, hh) {
+  const max = 1500, n = vals.length;
+  const pts = vals.map((v, i) => [6 + (i / (n - 1)) * (w - 12), hh - 6 - (v / max) * (hh - 16)]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  const last = pts[pts.length - 1];
+  const area = d + ` L${last[0]},${hh} L${pts[0][0]},${hh} Z`;
+  return h('svg', { width: '100%', height: hh, viewBox: `0 0 ${w} ${hh}`, preserveAspectRatio: 'none', style: { display: 'block', overflow: 'visible' } },
+    h('defs', null, h('linearGradient', { id: 'sosArea', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: P, stopOpacity: 0.16 }), h('stop', { offset: '100%', stopColor: P, stopOpacity: 0 }))),
+    h('line', { x1: 0, x2: w, y1: hh * 0.3, y2: hh * 0.3, stroke: '#EAECF0' }), h('line', { x1: 0, x2: w, y1: hh * 0.62, y2: hh * 0.62, stroke: '#EAECF0' }),
+    h('path', { d: area, fill: 'url(#sosArea)' }),
+    h('path', { d, fill: 'none', stroke: P, strokeWidth: 2.5, strokeLinecap: 'round', vectorEffect: 'non-scaling-stroke' }),
+    h('circle', { cx: last[0], cy: last[1], r: 4, fill: P, stroke: '#fff', strokeWidth: 2 }));
+}
+const eur = n => '€' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eur0 = n => '€' + Math.floor(n).toLocaleString('en-US');
+const pad2 = n => String(n).padStart(2, '0');
+
+const COURSES = [
+  { id: 'ml', name: 'Machine Learning', code: 'CS 401', term: 'Fall 2026', desc: 'Neural networks & deep learning', pal: 'indigo', icon: 'cpu', progress: 68, foot: 'Next exam: Oct 31 · in 12 days', footIcon: 'cal' },
+  { id: 'ds', name: 'Data Science', code: 'DS 302', term: 'Fall 2026', desc: 'Statistics & predictive modeling', pal: 'green', icon: 'chart', progress: 74, foot: 'Next exam: Oct 26 · in 7 days', footIcon: 'cal' },
+  { id: 'mob', name: 'Mobile Development', code: 'CS 305', term: 'Fall 2026', desc: 'React Native & mobile experiences', pal: 'orange', icon: 'phone', progress: 52, foot: 'Deadline: Project due tomorrow', footIcon: 'checkCircle' },
+];
+const DONE_COURSES = [
+  { id: 'intro', name: 'Intro to Programming', code: 'CS 101', term: 'Spring 2026', desc: 'Python fundamentals', pal: 'blue', icon: 'code', grade: 'A' },
+  { id: 'disc', name: 'Discrete Mathematics', code: 'MATH 210', term: 'Spring 2026', desc: 'Logic, sets & graph theory', pal: 'lilac', icon: 'book', grade: 'B+' },
+];
+const EXAMS = [
+  { id: 'x1', course: 'ds', date: [2026, 9, 26], time: '09:00', ready: 74, topics: [7, 10] },
+  { id: 'x2', course: 'ml', date: [2026, 9, 31], time: '10:00', ready: 68, topics: [6, 9] },
+];
+const TODAY = new Date(2026, 9, 19);
+const daysUntil = d => Math.round((new Date(d[0], d[1], d[2]) - TODAY) / 86400000);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const fmtDate = d => { const dt = new Date(d[0], d[1], d[2]); return `${WD[dt.getDay()]}, ${MONTHS[d[1]].slice(0, 3)} ${d[2]}`; };
+let tid = 100;
+const TASKS = [
+  { id: 1, title: 'Review neural network notes', course: 'ml', kind: 'Study', bucket: 'today', when: '14:00', prio: 'High' },
+  { id: 2, title: 'Practice statistics', course: 'ds', bucket: 'today', when: '16:00', inlineTime: true },
+  { id: 3, title: 'Outline project presentation', course: 'mob', kind: 'Project', bucket: 'today', when: '18:00', prio: 'Medium' },
+  { id: 4, title: 'Read ML chapter 4', course: 'ml', kind: 'Reading', bucket: 'today', when: '09:00', done: true },
+  { id: 5, title: 'Data Science quiz prep', course: 'ds', kind: 'Study', bucket: 'today', when: '11:00', done: true },
+  { id: 6, title: 'Finish React Native Project', course: 'mob', kind: 'Project', bucket: 'up', when: 'Due Tomorrow', prio: 'High' },
+  { id: 7, title: 'Complete regression problem set', course: 'ds', kind: 'Assignment', bucket: 'up', when: 'Oct 21', prio: 'Medium' },
+  { id: 8, title: 'Flashcards: activation functions', course: 'ml', kind: 'Study', bucket: 'up', when: 'Oct 22' },
+  { id: 9, title: 'Test the app on a real device', course: 'mob', kind: 'Project', bucket: 'up', when: 'Oct 23' },
+  { id: 10, title: 'Revise probability basics', course: 'ds', kind: 'Study', bucket: 'up', when: 'Oct 24' },
+];
+const CATS = [
+  { id: 'rent', name: 'Rent', pal: 'indigo', icon: 'home', spent: 600 },
+  { id: 'transport', name: 'Transport', pal: 'blue', icon: 'bus', spent: 80 },
+  { id: 'food', name: 'Food', pal: 'green', icon: 'fork', spent: 220 },
+  { id: 'fun', name: 'Entertainment', pal: 'orange', icon: 'ticket', spent: 100 },
+  { id: 'school', name: 'School', pal: 'lilac', icon: 'book', spent: 80 },
+];
+const TXS = [
+  { id: 1, name: 'Campus café', cat: 'food', amount: 4.5, date: 'Today' },
+  { id: 2, name: 'Monthly bus pass', cat: 'transport', amount: 30, date: 'Oct 18' },
+  { id: 3, name: 'Cinema', cat: 'fun', amount: 12, date: 'Oct 17' },
+  { id: 4, name: 'Groceries', cat: 'food', amount: 38.2, date: 'Oct 16' },
+  { id: 5, name: 'Statistics textbook', cat: 'school', amount: 45, date: 'Oct 15' },
+  { id: 6, name: 'Rent', cat: 'rent', amount: 600, date: 'Oct 1' },
+];
+const CUMUL = [40, 660, 690, 712, 730, 748, 770, 800, 822, 846, 868, 890, 915, 945, 975, 1005, 1030, 1052, 1080];
+const PLAN_BLOCKS = [
+  { time: '14:00', title: 'Machine Learning', meta: '2 hrs · Neural networks + practice', pal: 'indigo' },
+  { time: '16:00', title: 'Data Science', meta: '45 min · Statistics recall', pal: 'green' },
+  { time: '18:00', title: 'React Native Project', meta: '45 min · Final polish & test', pal: 'orange' },
+];
+const FIRST_Q = 'I have two exams coming up and a project due tomorrow. Where should I start?';
+const FIRST_A = "You've got this, Darryl. Let's protect time for your project and keep both exams moving forward.";
+const SUGS = ['Create my revision schedule', "How should I prepare for next week's exams?", 'Optimize my study time'];
+const SLIDES = [
+  ['Student life, less chaos.', 'Your classes, money and next steps. Together, with a little help from AI.'],
+  ['Exams, without the panic.', 'Ready scores and study plans that tell you exactly what to revise next.'],
+  ['Money, minus the math.', 'See what you can spend today and still make it to the end of the month.'],
+];
+
+function scripted(q) {
+  q = q.toLowerCase();
+  if (/revision|schedule|plan/.test(q)) return "Here's a revision schedule up to your exams:\n\n• Mon–Wed: Data Science, 45 min a day on statistics recall and past questions\n• Thu–Fri: Machine Learning, 1 hr on neural networks\n• Sat: Data Science mock exam (90 min)\n• Sun: rest, then a light ML review\n\nWant me to add these blocks to your tasks?";
+  if (/prepare|exam|next week/.test(q)) return "Data Science comes first: it's in 7 days and you've revised 7 of 10 topics. Close the 3 remaining topics by Friday, then do one full mock.\n\nMachine Learning is 12 days away. Two 1-hour sessions this week keep it moving without stealing time from Data Science.";
+  if (/optimi|time|focus/.test(q)) return "You do your best work between 14:00 and 18:00, so that's where the hard topics go. Mornings work for lighter tasks like flashcards and emails.\n\nTry 50-minute sprints with 10-minute breaks. Four sprints a day gets you to your 24-hour goal by Friday.";
+  if (/money|budget|spend|€/.test(q)) return "You have €420 left for October, so about €32 a day through Oct 31. Food and Entertainment are the easiest to adjust if the weekend gets busy.";
+  if (/start|procrast|stuck|motivat/.test(q)) return "Start with the smallest version of the project: open it and fix one thing. Set a 15-minute timer and stop when it rings if you want to.\n\nUsually getting started is the hard part.";
+  return "Got it. With the React Native project due tomorrow, I'd protect 18:00–18:45 for it today and keep the 14:00 Machine Learning block. Want me to move anything else out of the way?";
+}
+
+class Component extends DCLogic {
+  state = {
+    screen: 'home', stack: [], userName: 'Darryl', email: 'darryl@university.edu',
+    tasks: TASKS, swiped: null, taskFilter: 'all', showAllUp: false, showDone: true,
+    courses: COURSES, courseTab: 'progress', searchOpen: false, query: '',
+    exams: EXAMS, calOffset: 0,
+    cats: CATS, txs: TXS, cumul: CUMUL, showAllExp: false,
+    chat: [{ role: 'user', text: FIRST_Q }, { role: 'assistant', text: FIRST_A, plan: true }], chatInput: '', loading: false, planAdded: false, fb: {},
+    sheet: null, fTitle: '', fCourse: 'ml', fWhen: 'Today', fPrio: 'None', fAmount: '', fCat: 'food', fNote: '', fCname: '', fCcode: '', fExCourse: 'mob', fExWhen: 14,
+    reminders: true, appearance: 'light', notifRead: false,
+    slide: 0, emailIn: '', pwIn: '', nameIn: '', pwShow: false, emailErr: false,
+    toastMsg: '', toastOn: false,
+  };
+  scrollRef = React.createRef();
+
+  componentDidMount() { if (this.props.screen && this.props.screen !== 'home') this.jump(this.props.screen); }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  componentDidUpdate(pp, ps) {
+    if (pp.screen !== this.props.screen && this.props.screen) this.jump(this.props.screen);
+    const el = this.scrollRef.current;
+    if (!el) return;
+    if (ps.screen !== this.state.screen) el.scrollTop = 0;
+    if (this.state.screen === 'ai' && ps.screen === 'ai' && (ps.chat.length !== this.state.chat.length || ps.loading !== this.state.loading)) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+  }
+
+  jump(k) {
+    k = String(k).split('#')[0];
+    const sheets = { quickadd: ['home', 'menu'], addtask: ['tasks', 'task'], addexpense: ['budget', 'expense'] };
+    if (sheets[k]) return this.setState({ screen: sheets[k][0], stack: [], sheet: sheets[k][1] });
+    const parents = { exams: ['courses'], profile: ['home'], progress: ['home', 'profile'], notifications: ['home'] };
+    this.setState({ screen: k, stack: parents[k] || [], sheet: null });
+  }
+  go(screen) { this.setState(s => ({ stack: [...s.stack, s.screen], screen, sheet: null, swiped: null })); }
+  tab(k) { this.setState({ screen: k, stack: [], sheet: null, swiped: null }); }
+  back() { this.setState(s => { const st = [...s.stack]; return { stack: st, screen: st.pop() || 'home' }; }); }
+  toast(msg) { clearTimeout(this.tt); this.setState({ toastMsg: msg, toastOn: true }); this.tt = setTimeout(() => this.setState({ toastOn: false }), 1900); }
+  course(id) { return this.state.courses.find(c => c.id === id) || DONE_COURSES.find(c => c.id === id); }
+
+  setTask(id, patch) { this.setState(s => ({ tasks: s.tasks.map(t => t.id === id ? { ...t, ...patch } : t), swiped: null })); }
+  complete(id) {
+    const t = this.state.tasks.find(x => x.id === id);
+    this.setTask(id, { done: !t.done });
+    if (!t.done) {
+      const today = this.state.tasks.filter(x => x.bucket === 'today');
+      const n = today.filter(x => x.done).length + (t.bucket === 'today' ? 1 : 0);
+      this.toast(t.bucket === 'today' ? `Nice. ${n}/${today.length} done today` : 'Done. One less thing.');
+    }
+  }
+  move(id) {
+    const t = this.state.tasks.find(x => x.id === id);
+    if (t.bucket === 'today') { this.setTask(id, { bucket: 'up', when: 'Tomorrow' }); this.toast('Moved to tomorrow'); }
+    else { this.setTask(id, { bucket: 'today', when: 'Today' }); this.toast('Moved to today'); }
+  }
+
+  async send(text) {
+    const q = (text ?? this.state.chatInput).trim();
+    if (!q || this.state.loading) return;
+    const history = [...this.state.chat, { role: 'user', text: q }];
+    this.setState({ chat: history, chatInput: '', loading: true });
+    let reply = null;
+    if ((this.props.liveAI ?? true) && window.claude && window.claude.complete) {
+      try {
+        const s = this.state;
+        const spent = s.cats.reduce((a, c) => a + c.spent, 0);
+        const ctx = `Student: ${s.userName}, Computer Science, Year 2 (Bachelor). Today is Monday, October 19, 2026.
+Courses: ${s.courses.map(c => `${c.name} (${c.code}, ${c.progress}% complete)`).join('; ')}.
+Exams: ${s.exams.map(e => `${this.course(e.course).name} on ${fmtDate(e.date)} at ${e.time} (${daysUntil(e.date)} days, ready score ${e.ready}%, ${e.topics[0]}/${e.topics[1]} topics revised)`).join('; ')}.
+Open tasks: ${s.tasks.filter(t => !t.done).map(t => `${t.title} [${this.course(t.course)?.name || 'Personal'}, ${t.bucket === 'today' ? 'today ' + t.when : t.when}${t.prio ? ', ' + t.prio + ' priority' : ''}]`).join('; ')}.
+Budget: €1,500/month, €${spent.toFixed(0)} spent, €${(1500 - spent).toFixed(0)} left for 13 days. Categories: ${s.cats.map(c => `${c.name} €${c.spent.toFixed(0)}`).join(', ')}.
+Study: 18.5 of 24 weekly hours done, 7-day streak, prefers 50-minute focus sprints, focuses best 14:00-18:00.`;
+        const out = await window.claude.complete({
+          system: `You are Coach, the AI academic coach inside StudentOS, a student productivity app. Be warm, calm, practical and specific, like a smart friend who has the student's calendar open. Reply in English, under 100 words. Use short paragraphs or a few lines starting with "• ". No markdown headings, no asterisks, no emoji. Ground every suggestion in the student's data.\n\n${ctx}`,
+          messages: history.map(m => ({ role: m.role, content: m.text })),
+          max_tokens: 450,
+        });
+        reply = String(out || '').replace(/\*\*/g, '').replace(/^#+\s*/gm, '').trim();
+      } catch (e) { reply = null; }
+    }
+    if (!reply) { await new Promise(r => setTimeout(r, 900)); reply = scripted(q); }
+    this.setState(s => ({ chat: [...s.chat, { role: 'assistant', text: reply }], loading: false }));
+  }
+
+  taskVM(t) {
+    const c = this.course(t.course), p = C[c ? c.pal : 'gray'];
+    const prioPal = t.prio === 'High' ? C.orange : C.indigo;
+    const id = t.id;
+    return {
+      title: t.title, sub: [c ? c.name : 'Personal', t.inlineTime ? t.when : t.kind].filter(Boolean).join(' · '),
+      when: t.when, hasPrio: !!t.prio, prio: t.prio === 'High' ? 'High Priority' : t.prio, prioBg: prioPal.tint, prioColor: t.prio === 'High' ? C.orange.ink : C.indigo.ink,
+      hasFoot: !t.inlineTime,
+      boxBg: t.done ? C.green.solid : 'transparent', boxBorder: t.done ? C.green.solid : '#D0D5DD', checkIcon: t.done ? I('check', { sw: 2.6 }) : null,
+      deco: t.done ? 'line-through' : 'none', titleColor: t.done ? '#98A2B3' : INK,
+      tx: this.state.swiped === id ? '-130px' : '0px',
+      toggle: () => this.complete(id), complete: () => this.complete(id), move: () => this.move(id),
+      more: () => this.setState(s => ({ swiped: s.swiped === id ? null : id })),
+      down: e => { this.sw = { id, x: e.clientX }; },
+      up: e => { if (!this.sw || this.sw.id !== id) return; const dx = e.clientX - this.sw.x; this.sw = null; if (dx < -30) this.setState({ swiped: id }); else if (dx > 30) this.setState({ swiped: null }); },
+    };
+  }
+
+  renderVals() {
+    const s = this.state, scr = s.screen;
+    const streaks = this.props.streaks ?? true;
+    const tabOf = { home: 'home', notifications: 'home', profile: 'home', progress: 'home', courses: 'courses', exams: 'courses', tasks: 'tasks', budget: 'budget', ai: 'ai' };
+    const is = {};
+    ['home', 'courses', 'exams', 'tasks', 'budget', 'ai', 'profile', 'progress', 'notifications', 'splash', 'signin', 'signup'].forEach(k => is[k] = scr === k);
+    const go = {};
+    ['home', 'courses', 'tasks', 'budget', 'ai'].forEach(k => go[k] = () => this.tab(k));
+    ['exams', 'profile', 'progress', 'notifications'].forEach(k => go[k] = () => this.go(k));
+    ['signin', 'signup'].forEach(k => go[k] = () => this.setState({ screen: k, stack: [] }));
+    const ic = {};
+    Object.keys(PATHS).concat(['dots', 'thumbDown']).forEach(k => ic[k] = I(k));
+
+    const tabs = [['home', 'Home', 'home'], ['courses', 'Courses', 'book'], ['tasks', 'Tasks', 'checkCircle'], ['budget', 'Budget', 'wallet'], ['ai', 'AI', 'sparkles']].map(([k, label, icon]) => {
+      const on = tabOf[scr] === k;
+      return { label, icon: I(icon, { sw: on ? 2 : 1.7 }), onClick: () => this.tab(k), color: on ? P : '#667085', weight: on ? 700 : 500 };
+    });
+
+    // tasks
+    const open = s.tasks.filter(t => !t.done);
+    const todayAll = s.tasks.filter(t => t.bucket === 'today');
+    const todayOpen = todayAll.filter(t => !t.done);
+    const upOpen = open.filter(t => t.bucket === 'up');
+    const doneToday = todayAll.filter(t => t.done).length;
+    const todayList = (s.showDone ? [...todayOpen, ...todayAll.filter(t => t.done)] : todayOpen).map(t => this.taskVM(t));
+    const upShown = s.showAllUp ? upOpen : upOpen.slice(0, 2);
+    const chip = (k, label) => ({ label, bg: s.taskFilter === k ? P : '#fff', color: s.taskFilter === k ? '#fff' : '#344054', onClick: () => this.setState({ taskFilter: k, swiped: null }) });
+    const banners = ['Fresh start. Pick one.', 'One down. Nice start.', '2 down. Momentum looks good.', 'Over halfway. Keep going.', 'Almost there.', 'All done. Enjoy your evening.'];
+    const tk = {
+      remaining: open.length, chips: [chip('all', `All · ${open.length}`), chip('today', `Today · ${todayOpen.length}`), chip('up', `Upcoming · ${upOpen.length}`)],
+      showToday: s.taskFilter !== 'up', showUpcoming: s.taskFilter !== 'today',
+      today: todayList, upcoming: upShown.map(t => this.taskVM(t)), upCount: upOpen.length,
+      hasMore: !s.showAllUp && upOpen.length > 2, moreCount: upOpen.length - 2, viewAll: () => this.setState({ showAllUp: true }),
+      doneToday, totalToday: todayAll.length, bannerTitle: doneToday >= todayAll.length ? banners[5] : banners[Math.min(4, doneToday)],
+      filterBg: s.showDone ? '#fff' : '#EEEDFC', filterColor: s.showDone ? INK : P,
+    };
+
+    // courses
+    const q = s.query.trim().toLowerCase();
+    const inProg = s.courseTab === 'progress';
+    const srcCourses = inProg ? s.courses : DONE_COURSES;
+    const courseList = srcCourses.filter(c => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)).map(c => {
+      const p = C[c.pal];
+      return { ...c, ...p, icon: I(c.icon), footIcon: I(inProg ? c.footIcon : 'checkCircle'),
+        progLabel: inProg ? 'Course progress' : 'Final grade', progRight: inProg ? `${c.progress}% complete` : c.grade, progW: inProg ? c.progress + '%' : '100%',
+        foot: inProg ? c.foot : 'Completed · Spring 2026',
+        onClick: () => { this.tab('ai'); this.send(`How am I doing in ${c.name}, and what should I focus on next?`); } };
+    });
+    const avg = Math.round(s.courses.reduce((a, c) => a + c.progress, 0) / s.courses.length);
+    const courseTabs = [['progress', `In progress · ${s.courses.length}`], ['done', `Completed · ${DONE_COURSES.length}`]].map(([k, label]) => ({ label, bg: s.courseTab === k ? P : '#fff', color: s.courseTab === k ? '#fff' : '#344054', onClick: () => this.setState({ courseTab: k }) }));
+
+    // exams
+    const exams = [...s.exams].sort((a, b) => daysUntil(a.date) - daysUntil(b.date));
+    const milestones = exams.map(e => {
+      const c = this.course(e.course), p = C[c.pal];
+      return { ...p, courseName: c.name, days: daysUntil(e.date), dateLine: `${fmtDate(e.date)} · ${e.time}`, ring: ring(e.ready, 80, 7, p.solid), readyLabel: e.ready + '%',
+        topicsLabel: `${e.topics[0]} of ${e.topics[1]} topics revised`, topicsW: (e.topics[0] / e.topics[1] * 100) + '%',
+        plan: () => { this.tab('ai'); this.send(`Make me a study plan for my ${c.name} exam on ${fmtDate(e.date)}.`); } };
+    });
+    const calDate = new Date(2026, 9 + s.calOffset, 1);
+    const cy = calDate.getFullYear(), cm = calDate.getMonth();
+    const startW = (calDate.getDay() + 6) % 7;
+    const dim = new Date(cy, cm + 1, 0).getDate();
+    const cellsN = Math.ceil((startW + dim) / 7) * 7;
+    const examOn = {};
+    s.exams.forEach(e => { examOn[`${e.date[0]}-${e.date[1]}-${e.date[2]}`] = C[this.course(e.course).pal]; });
+    const cells = [];
+    for (let i = 0; i < cellsN; i++) {
+      const d = new Date(cy, cm, i - startW + 1);
+      const inM = d.getMonth() === cm;
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      const ex = examOn[key], isToday = d.getTime() === TODAY.getTime();
+      cells.push({ n: d.getDate(), bg: ex ? ex.solid : isToday ? '#EEEDFC' : 'transparent', color: ex ? '#fff' : !inM ? '#98A2B3' : INK, border: isToday && !ex ? P : 'transparent', weight: ex || isToday ? 700 : 500 });
+    }
+    const legend = s.exams.filter(e => e.date[1] === cm && e.date[0] === cy).map(e => { const c = this.course(e.course); return { name: c.name, solid: C[c.pal].solid }; });
+    const cal = { title: `${MONTHS[cm]} ${cy}`, cells, legend, prev: () => this.setState(st => ({ calOffset: Math.max(-1, st.calOffset - 1) })), next: () => this.setState(st => ({ calOffset: Math.min(3, st.calOffset + 1) })) };
+
+    // budget
+    const spent = s.cats.reduce((a, c) => a + c.spent, 0);
+    const left = Math.max(0, 1500 - spent);
+    const bud = {
+      left0: eur0(left), cents: '.' + left.toFixed(2).split('.')[1], spent0: eur0(spent), spentW: Math.min(100, spent / 15) + '%', leftPct: Math.round(left / 15) + '%',
+      perDay: eur0(left / 13), chart: lineChart(s.cumul, 320, 110),
+      cats: s.cats.map(c => ({ name: c.name, solid: C[c.pal].solid, icon: I(c.icon), flex: c.spent, pct: Math.round(c.spent / spent * 100) + '%', amount: eur(c.spent) })),
+      showCats: !s.showAllExp, showTx: s.showAllExp, allLabel: s.showAllExp ? 'By category' : 'All expenses ↗',
+      txs: s.txs.map(t => { const c = s.cats.find(x => x.id === t.cat); const p = C[c.pal]; return { name: t.name, cat: c.name, date: t.date, amount: eur(t.amount), tint: p.tint, solid: p.solid, icon: I(c.icon) }; }),
+    };
+
+    // chat
+    const chat = s.chat.map((m, i) => ({
+      text: m.text, isUser: m.role === 'user', isAi: m.role === 'assistant', isPlan: !!m.plan,
+      copy: () => { try { navigator.clipboard.writeText(m.text); } catch (e) {} this.toast('Copied'); },
+      up: () => { this.setState(st => ({ fb: { ...st.fb, [i]: st.fb[i] === 'up' ? null : 'up' } })); this.toast('Thanks for the feedback'); },
+      down: () => { this.setState(st => ({ fb: { ...st.fb, [i]: st.fb[i] === 'down' ? null : 'down' } })); this.toast("Thanks. I'll adjust."); },
+      upColor: s.fb[i] === 'up' ? P : '#667085', downColor: s.fb[i] === 'down' ? P : '#667085',
+    }));
+    const typingDots = [0, 1, 2].map(i => h('span', { key: i, style: { width: 6, height: 6, borderRadius: '50%', background: '#98A2B3', animation: `sosDot 1.2s ${i * 0.15}s infinite` } }));
+
+    // sheet / forms
+    const sheetMeta = {
+      menu: ['Make room for progress', 'What would you like to add?'],
+      task: ['New task', 'A small step forward'], expense: ['New expense', 'Keep your budget in balance'],
+      course: ['New course', 'Something new to learn'], exam: ['New exam', 'A date to feel ready for'],
+    };
+    const sm = sheetMeta[s.sheet || 'menu'];
+    const sel = (on, pal) => ({ bg: on ? (pal ? pal.solid : P) : (pal ? pal.tint : '#F2F4F7'), color: on ? '#fff' : (pal ? pal.ink : '#344054') });
+    const sh = {
+      o: s.sheet ? 1 : 0, pe: s.sheet ? 'auto' : 'none', y: s.sheet ? '0px' : '24px', s: s.sheet ? 1 : 0.96, rot: s.sheet ? '45deg' : '0deg',
+      title: sm[0], sub: sm[1], isMenu: !s.sheet || s.sheet === 'menu', isForm: !!s.sheet && s.sheet !== 'menu',
+      isTask: s.sheet === 'task', isExpense: s.sheet === 'expense', isCourse: s.sheet === 'course', isExam: s.sheet === 'exam',
+      toMenu: () => this.setState({ sheet: 'menu' }),
+      menu: [['task', 'Task', 'A small step forward', 'checkCircle'], ['expense', 'Expense', 'Keep your budget in balance', 'wallet'], ['course', 'Course', 'Something new to learn', 'book'], ['exam', 'Exam', 'A date to feel ready for', 'cal']].map(([k, label, sub, icon]) => ({ label, sub, icon: I(icon), onClick: () => this.setState({ sheet: k }) })),
+    };
+    const f = {
+      title: s.fTitle, onTitle: e => this.setState({ fTitle: e.target.value }),
+      courseChips: [...s.courses.map(c => [c.id, c.name, C[c.pal]]), [null, 'Personal', C.gray]].map(([id, label, p]) => ({ label, ...sel(s.fCourse === id, p), onClick: () => this.setState({ fCourse: id }) })),
+      whenChips: ['Today', 'Tomorrow', 'This week'].map(w => ({ label: w, ...sel(s.fWhen === w), onClick: () => this.setState({ fWhen: w }) })),
+      prioChips: ['None', 'Medium', 'High'].map(w => ({ label: w === 'None' ? 'No priority' : w === 'High' ? 'High priority' : 'Medium', ...sel(s.fPrio === w), onClick: () => this.setState({ fPrio: w }) })),
+      taskBtn: s.fTitle.trim() ? P : '#C7CBD4',
+      submitTask: () => {
+        if (!s.fTitle.trim()) return;
+        const today = s.fWhen === 'Today';
+        const t = { id: ++tid, title: s.fTitle.trim(), course: s.fCourse, kind: 'Task', bucket: today ? 'today' : 'up', when: today ? 'Today' : s.fWhen, prio: s.fPrio === 'None' ? null : s.fPrio };
+        this.setState({ tasks: [...s.tasks, t], fTitle: '', sheet: null, showAllUp: true });
+        this.toast(today ? 'Added to today' : `Added for ${s.fWhen.toLowerCase()}`);
+      },
+      amount: s.fAmount, onAmount: e => this.setState({ fAmount: e.target.value.replace(/[^0-9.,]/g, '') }),
+      note: s.fNote, onNote: e => this.setState({ fNote: e.target.value }),
+      catChips: s.cats.map(c => ({ label: c.name, ...sel(s.fCat === c.id, C[c.pal]), onClick: () => this.setState({ fCat: c.id }) })),
+      expBtn: parseFloat(String(s.fAmount).replace(',', '.')) > 0 ? P : '#C7CBD4',
+      submitExpense: () => {
+        const amt = parseFloat(String(s.fAmount).replace(',', '.'));
+        if (!amt || amt <= 0) return;
+        const cat = s.cats.find(c => c.id === s.fCat);
+        const cats = s.cats.map(c => c.id === s.fCat ? { ...c, spent: c.spent + amt } : c);
+        const cumul = [...s.cumul]; cumul[cumul.length - 1] += amt;
+        const newLeft = 1500 - cats.reduce((a, c) => a + c.spent, 0);
+        this.setState({ cats, cumul, txs: [{ id: Date.now(), name: s.fNote.trim() || cat.name, cat: s.fCat, amount: amt, date: 'Today' }, ...s.txs], fAmount: '', fNote: '', sheet: null });
+        this.toast(`Saved · ${eur0(newLeft)} left this month`);
+      },
+      cname: s.fCname, onCname: e => this.setState({ fCname: e.target.value }), ccode: s.fCcode, onCcode: e => this.setState({ fCcode: e.target.value }),
+      courseBtn: s.fCname.trim() ? P : '#C7CBD4',
+      submitCourse: () => {
+        if (!s.fCname.trim()) return;
+        const pals = ['blue', 'pink', 'lilac'];
+        const c = { id: 'c' + Date.now(), name: s.fCname.trim(), code: s.fCcode.trim() || 'New', term: 'Fall 2026', desc: 'Just added. Add a syllabus to track progress.', pal: pals[(s.courses.length - 3) % 3], icon: 'book', progress: 0, foot: 'No exam scheduled yet', footIcon: 'cal' };
+        this.setState({ courses: [...s.courses, c], fCname: '', fCcode: '', sheet: null, screen: 'courses', stack: [], courseTab: 'progress' });
+        this.toast('Course added');
+      },
+      examCourseChips: s.courses.map(c => ({ label: c.name, ...sel(s.fExCourse === c.id, C[c.pal]), onClick: () => this.setState({ fExCourse: c.id }) })),
+      examWhenChips: [[7, 'In 1 week'], [14, 'In 2 weeks'], [21, 'In 3 weeks'], [30, 'In a month']].map(([d, label]) => ({ label, ...sel(s.fExWhen === d), onClick: () => this.setState({ fExWhen: d }) })),
+      submitExam: () => {
+        const dt = new Date(2026, 9, 19 + s.fExWhen);
+        const e = { id: 'x' + Date.now(), course: s.fExCourse, date: [dt.getFullYear(), dt.getMonth(), dt.getDate()], time: '10:00', ready: 20, topics: [0, 8] };
+        this.setState({ exams: [...s.exams, e], sheet: null, screen: 'exams', stack: ['courses'], calOffset: dt.getMonth() - 9 });
+        this.toast('Exam added to your planner');
+      },
+    };
+
+    // notifications
+    const mk = (n, i) => ({ ...n, ...C[n.pal], icon: I(n.icon), unread: !s.notifRead && n.today, onClick: n.to ? () => (n.to === 'exams' ? this.go('exams') : this.tab(n.to)) : undefined });
+    const notifs = [
+      { title: 'Data Science exam in 7 days', text: 'Ready score 74%. A 30-minute review today keeps you on pace.', time: '08:00', pal: 'indigo', icon: 'cal', today: true, to: 'exams' },
+      { title: "Today's game plan is ready", text: '3 focused blocks, starting with Machine Learning at 14:00.', time: '07:30', pal: 'indigo', icon: 'sparkles', today: true, to: 'ai' },
+      { title: 'Project due tomorrow', text: 'Mobile Development · Finish React Native Project.', time: '07:00', pal: 'orange', icon: 'checkCircle', today: true, to: 'tasks' },
+      { title: 'Budget check', text: "You've spent €1,080 of €1,500. Still within budget.", time: 'Yesterday', pal: 'green', icon: 'wallet', to: 'budget' },
+      streaks && { title: '7-day streak', text: 'One more study session today makes it 8.', time: 'Sun', pal: 'orange', icon: 'flame' },
+      { title: 'Course progress', text: 'Data Science passed 70% completion. Nice work.', time: 'Sat', pal: 'green', icon: 'chart', to: 'courses' },
+    ].filter(Boolean).map(mk);
+
+    // progress
+    const streakLabels = ['T', 'W', 'T', 'F', 'S', 'S', 'M'];
+    const streakDays = streakLabels.map((l, i) => ({ label: l, icon: i < 6 ? I('check', { sw: 2.6 }) : I('flame'), bg: i < 6 ? '#17B26A' : '#fff', color: i < 6 ? '#fff' : '#F79009', border: i < 6 ? 'transparent' : '#17B26A', weight: i === 6 ? 700 : 500 }));
+    const hrs = [3.5, 2, 4, 1.5, 3, 2.5, 2];
+    const hoursBars = hrs.map((v, i) => ({ v, h: (v / 4 * 100) + '%', bg: i === 2 ? P : '#C9C5F7' }));
+
+    // sign-in slide
+    const slide = {
+      s0: s.slide === 0, s1: s.slide === 1, s2: s.slide === 2, title: SLIDES[s.slide][0], text: SLIDES[s.slide][1],
+      prev: () => this.setState(st => ({ slide: (st.slide + 2) % 3 })), next: () => this.setState(st => ({ slide: (st.slide + 1) % 3 })),
+      dots: [0, 1, 2].map(i => ({ w: i === s.slide ? '22px' : '5px', bg: i === s.slide ? P : '#C9C5F7' })),
+    };
+    const pwLen = s.pwIn.length, pwOk = pwLen >= 8 && /\d/.test(s.pwIn);
+
+    const name = s.userName;
+    return {
+      is, go, ic, tabs, streaks, scrollRef: this.scrollRef, back: () => this.back(),
+      backLabel: s.stack.length ? ({ courses: 'Courses', home: 'Home' }[s.stack[s.stack.length - 1]] || 'Back') : 'Courses',
+      showNav: !is.splash && !is.signin && !is.signup,
+      userName: name, initial: name[0].toUpperCase(), email: s.email,
+      hasUnread: !s.notifRead,
+      stats: { tasks: pad2(open.length), dueToday: todayOpen.length, exams: pad2(s.exams.length), nextDays: exams.length ? daysUntil(exams[0].date) : '–' },
+      agenda: [
+        { time: '08:00', title: 'Classes', meta: 'Data Science · Room B204', solid: C.green.solid, icon: I('book') },
+        { time: '14:00', title: 'Study Session', meta: 'Machine Learning · 2 hours', solid: C.indigo.solid, icon: I('cpu') },
+        { time: '18:00', title: 'Project Work', meta: 'React Native · Library', solid: C.orange.solid, icon: I('code') },
+      ],
+      buildPlan: () => { this.tab('ai'); this.send('Build my study plan for this week.'); },
+      courseCount: s.courses.length, courseTabs, courseInProgress: inProg, courseList, noCourses: courseList.length === 0, avgProgress: avg + '%',
+      searchOpen: s.searchOpen, query: s.query, onQuery: e => this.setState({ query: e.target.value }), toggleSearch: () => this.setState(st => ({ searchOpen: !st.searchOpen, query: '' })),
+      examCount: s.exams.length, milestones, cal, openExamForm: () => this.setState({ sheet: 'exam' }),
+      tk, toggleShowDone: () => { this.setState(st => ({ showDone: !st.showDone })); this.toast(s.showDone ? 'Hiding completed tasks' : 'Showing completed tasks'); },
+      bud, toggleAllExp: () => this.setState(st => ({ showAllExp: !st.showAllExp })), openExpenseForm: () => this.setState({ sheet: 'expense' }),
+      chat, chatEmpty: s.chat.length === 0, chatHasMsgs: s.chat.length > 0, loading: s.loading, typingDots,
+      showSugs: !s.loading, sugs: SUGS.map(l => ({ label: l, onClick: () => this.send(l) })),
+      planBlocks: PLAN_BLOCKS.map(b => ({ ...b, solid: C[b.pal].solid })),
+      planBtn: s.planAdded ? { label: 'Added to your schedule', bg: '#E7F6EE', color: C.green.ink, icon: I('check', { sw: 2.4 }) } : { label: 'Add plan to my schedule', bg: P, color: '#fff', icon: I('plus') },
+      addPlan: () => { if (s.planAdded) return; this.setState({ planAdded: true }); this.toast('3 blocks added to today'); },
+      newChat: () => this.setState({ chat: [], chatInput: '', planAdded: s.planAdded }),
+      chatInput: s.chatInput, onChatInput: e => this.setState({ chatInput: e.target.value }), onChatKey: e => { if (e.key === 'Enter') this.send(); },
+      sendChat: () => this.send(), sendBg: s.chatInput.trim() ? P : '#C7CBD4',
+      sh, f,
+      toggleSheet: () => this.setState(st => ({ sheet: st.sheet ? null : 'menu' })), closeSheet: () => this.setState({ sheet: null }),
+      rem: { bg: s.reminders ? P : '#D0D5DD', justify: s.reminders ? 'flex-end' : 'flex-start' },
+      toggleReminders: () => { this.setState(st => ({ reminders: !st.reminders })); this.toast(s.reminders ? 'Smart reminders off' : 'Smart reminders on'); },
+      appearanceLabel: s.appearance === 'light' ? 'Light mode on' : s.appearance === 'dark' ? 'Dark mode on' : 'Following system',
+      appearance: [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'System', 'phone']].map(([k, label, icon]) => ({ label: s.appearance === k ? label + ' ✓' : label, icon: I(icon), bg: s.appearance === k ? '#EEEDFC' : 'transparent', color: s.appearance === k ? P : '#475467', onClick: () => { this.setState({ appearance: k }); if (k !== 'light') this.toast('Dark theme ships in the next build'); } })),
+      signOut: () => this.setState({ screen: 'splash', stack: [], sheet: null }),
+      notifToday: notifs.filter(n => n.today), notifEarlier: notifs.filter(n => !n.today), markRead: () => { this.setState({ notifRead: true }); this.toast('All caught up'); },
+      streakDays, hoursBars, tasksDoneTotal: 23 + s.tasks.filter(t => t.done).length - 2,
+      avgReady: Math.round(s.exams.reduce((a, e) => a + e.ready, 0) / s.exams.length) + '%',
+      splashDots: [0, 1, 2].map(i => h('span', { key: i, style: { width: 7, height: 7, borderRadius: '50%', background: P, animation: `sosDot 1.2s ${i * 0.15}s infinite` } })),
+      slide, slideRing: ring(74, 64, 6, P),
+      emailIn: s.emailIn, onEmail: e => this.setState({ emailIn: e.target.value, emailErr: false }), emailBorder: s.emailErr ? '#F04438' : '#EAECF0',
+      pwIn: s.pwIn, onPw: e => this.setState({ pwIn: e.target.value }), pwType: s.pwShow ? 'text' : 'password', pwIcon: s.pwShow ? I('eye') : I('eyeOff'), togglePw: () => this.setState(st => ({ pwShow: !st.pwShow })),
+      pwHint: pwLen === 0 ? 'Use at least 8 characters, including a number.' : pwOk ? 'Strong enough. Nice.' : 'Almost. At least 8 characters, including a number.',
+      pwHintColor: pwLen === 0 ? '#667085' : pwOk ? C.green.ink : C.orange.ink,
+      nameIn: s.nameIn, onName: e => this.setState({ nameIn: e.target.value }),
+      forgot: () => this.toast('Reset link sent to your inbox'),
+      signIn: () => { const em = s.emailIn.trim(); if (em && !/.+@.+\..+/.test(em)) return this.setState({ emailErr: true }); this.setState({ screen: 'home', stack: [], email: em || s.email }); this.toast(`Welcome back, ${s.userName}`); },
+      createAccount: () => { const nm = s.nameIn.trim(); const nn = nm ? nm.split(' ')[0] : s.userName; this.setState({ screen: 'home', stack: [], userName: nn, email: s.emailIn.trim() || s.email }); this.toast(`Welcome to StudentOS, ${nn}`); },
+      toast: { msg: s.toastMsg, o: s.toastOn ? 1 : 0, y: s.toastOn ? '0px' : '-10px' },
+    };
+  }
+}
+</script>
+</body>
+</html>

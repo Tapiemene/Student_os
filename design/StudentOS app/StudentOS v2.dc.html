@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#ECEEF3;font-family:Inter,system-ui,sans-serif;color:#101828;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#5046E5}a:hover{color:#3A31C4}button{font-family:inherit}</style>
+</helmet>
+<div style="padding:56px 64px 80px;display:flex;flex-direction:column;gap:72px;width:max-content;min-width:100%">
+
+  <section style="display:flex;gap:64px;align-items:flex-start">
+    <div style="width:340px;display:flex;flex-direction:column;gap:24px;padding-top:8px">
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#5046E5">STUDENTOS · ANDROID PROTOTYPE</div>
+        <h1 style="margin:10px 0 0;font-size:44px;font-weight:800;letter-spacing:-0.04em;line-height:1.02">Student life, less chaos.</h1>
+        <p style="margin:14px 0 0;font-size:15px;line-height:1.55;color:#475467;text-wrap:pretty">Built on your Figma file, in English, with euros and no logo. Every phone on this page works: tap, swipe a task left, add things with the + button, or talk to the coach.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="15">
+          <button onClick="{{ j.onClick }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;padding:9px 12px;border-radius:12px;cursor:pointer;text-align:left;font-size:14px;font-weight:500;background:{{ j.bg }};color:{{ j.color }}">
+            <span>{{ j.label }}</span><span style="font-size:10px;font-weight:700;letter-spacing:.05em;color:{{ j.tagColor }}">{{ j.tag }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <dc-import name="StudentOS App" screen="{{ featured }}" hint-size="412px,892px"></dc-import>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:14px"><h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.02em">Getting in</h2><span style="font-size:14px;color:#667085">Splash, sign in, create account</span></div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Splash</span><dc-import name="StudentOS App" screen="splash" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Sign in</span><dc-import name="StudentOS App" screen="signin" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Create account</span><dc-import name="StudentOS App" screen="signup" hint-size="412px,892px"></dc-import></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:14px"><h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.02em">The five tabs</h2><span style="font-size:14px;color:#667085">Home, Courses + Exam Planner, Tasks, Budget, AI</span></div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Home</span><dc-import name="StudentOS App" screen="home" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Courses</span><dc-import name="StudentOS App" screen="courses" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Exam Planner</span><dc-import name="StudentOS App" screen="exams" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Tasks</span><dc-import name="StudentOS App" screen="tasks" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Budget</span><dc-import name="StudentOS App" screen="budget" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">AI assistant</span><dc-import name="StudentOS App" screen="ai" hint-size="412px,892px"></dc-import></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:14px"><h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.02em">You, and everything else</h2><span style="font-size:14px;color:#667085">Quick add, profile, plus two new screens</span></div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Quick add</span><dc-import name="StudentOS App" screen="quickadd" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Add task</span><dc-import name="StudentOS App" screen="addtask" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Add expense</span><dc-import name="StudentOS App" screen="addexpense" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#475467">Profile</span><dc-import name="StudentOS App" screen="profile" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#475467">Progress: streaks &amp; stats<span style="padding:2px 7px;border-radius:99px;background:#5046E5;color:#fff;font-size:10px;font-weight:700">NEW</span></span><dc-import name="StudentOS App" screen="progress" hint-size="412px,892px"></dc-import></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#475467">Notifications<span style="padding:2px 7px;border-radius:99px;background:#5046E5;color:#fff;font-size:10px;font-weight:700">NEW</span></span><dc-import name="StudentOS App" screen="notifications" hint-size="412px,892px"></dc-import></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { featured: 'splash', n: 0 };
+  renderVals() {
+    const defs = [['splash', 'Splash'], ['signin', 'Sign in'], ['signup', 'Create account'], ['home', 'Home'], ['courses', 'Courses'], ['exams', 'Exam Planner'], ['tasks', 'Tasks'], ['budget', 'Budget'], ['ai', 'AI assistant'], ['quickadd', 'Quick add'], ['addtask', 'Add task'], ['addexpense', 'Add expense'], ['profile', 'Profile'], ['progress', 'Progress', 'NEW'], ['notifications', 'Notifications', 'NEW']];
+    return {
+      featured: this.state.featured + '#' + this.state.n,
+      jumps: defs.map(([k, label, tag]) => {
+        const on = this.state.featured === k;
+        return { label, tag: tag || '', bg: on ? '#101828' : 'transparent', color: on ? '#fff' : '#344054', tagColor: on ? '#C9C5F7' : '#5046E5', onClick: () => this.setState(s => ({ featured: k, n: s.n + 1 })) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>
