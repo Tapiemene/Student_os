@@ -63,7 +63,7 @@ router.post("/login", async (req, res) => {
       return;
     }
 
-    const token = jwt.sign({ userId: user._id.toString() }, jwtSecret, { expiresIn: "7d" });
+    const token = jwt.sign({ userId: user._id.toString() }, jwtSecret, { expiresIn: "30d" });
 
     res.json({ token, user: { id: user._id, name: user.name, email: user.email } });
   } catch (error) {

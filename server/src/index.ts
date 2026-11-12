@@ -1,14 +1,15 @@
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
-import authRoutes from "./routes/auth"
+import authRoutes from "./routes/auth";
+import courseRoutes from "./routes/courses";
 
 const app = express();
 const port = process.env.PORT || 3000;
 const mongoUri = process.env.MONGODB_URI;
 app.use(express.json());
 app.use("/api/auth", authRoutes);
-
+app.use("/api/courses", courseRoutes);
 
 if (!mongoUri) {
   throw new Error("MONGODB_URI is missing in .env");
