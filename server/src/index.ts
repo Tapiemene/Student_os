@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 import authRoutes from "./routes/auth";
 import courseRoutes from "./routes/courses";
 import examRoutes from "./routes/exams";
-import taskRoutes from "./routes/tasks";
+import taskRoutes from "./routes/task";
 
 
 const app = express();
