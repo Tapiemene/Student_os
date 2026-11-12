@@ -1,0 +1,18 @@
+import { model, Schema } from "mongoose";
+
+const taskSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    title: { type: String, required: true, trim: true },
+    // null = a personal task, not linked to a course.
+    courseId: { type: Schema.Types.ObjectId, ref: "Course", default: null },
+    kind: { type: String, trim: true },
+    dueDate: { type: Date, required: true },
+    time: { type: String, trim: true },
+    priority: { type: String, enum: ["None", "Medium", "High"], default: "None" },
+    done: { type: Boolean, default: false },
+  },
+  { timestamps: true },
+);
+
+export const Task = model("Task", taskSchema);
