@@ -11,6 +11,8 @@ const taskSchema = new Schema(
     time: { type: String, trim: true },
     priority: { type: String, enum: ["None", "Medium", "High"], default: "None" },
     done: { type: Boolean, default: false },
+    // When the task was marked done (null while it isn't). Home counts the tasks done this week with it.
+    doneAt: { type: Date, default: null },
   },
   { timestamps: true },
 );

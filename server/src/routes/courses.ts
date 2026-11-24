@@ -3,12 +3,14 @@ import mongoose from "mongoose";
 import { Course } from "../models/Course";
 import { Exam } from "../models/Exam";
 import { Task } from "../models/Task";
+import { classTimesInOrder } from "../utils/classTimes";
 import { requireAuth, AuthRequest } from "../middleware/requireAuth";
 
 const router = Router();
 
 // Every route in this file needs a valid token.
 router.use(requireAuth);
+
 
 // List the courses of the signed-in user, newest first.
 router.get("/", async (req: AuthRequest, res) => {
@@ -24,10 +26,27 @@ router.get("/", async (req: AuthRequest, res) => {
 
 // Add a course for the signed-in user.
 router.post("/", async (req: AuthRequest, res) => {
-  const { name, code, term, description, palette, icon } = req.body ?? {};
+  const {
+    name,
+    code,
+    term,
+    description,
+    palette,
+    icon,
+    classDays,
+    classStart,
+    classEnd,
+    room,
+    priority,
+  } = req.body ?? {};
 
   if (typeof name !== "string" || name.trim() === "") {
     res.status(400).json({ error: "Course name is required" });
+    return;
+  }
+
+  if (!classTimesInOrder(classStart, classEnd)) {
+    res.status(400).json({ error: "A class must end after it starts" });
     return;
   }
 
@@ -40,6 +59,11 @@ router.post("/", async (req: AuthRequest, res) => {
       description,
       palette,
       icon,
+      classDays,
+      classStart,
+      classEnd,
+      room,
+      priority,
     });
     res.status(201).json(course);
   } catch (error) {
@@ -90,18 +114,51 @@ router.patch("/:id", async (req: AuthRequest, res) => {
     return;
   }
 
-  const { name, code, term, description, palette, icon, progress, completed } =
-    req.body ?? {};
+  const {
+    name,
+    code,
+    term,
+    description,
+    palette,
+    icon,
+    progress,
+    completed,
+    classDays,
+    classStart,
+    classEnd,
+    room,
+    priority,
+  } = req.body ?? {};
 
   if (name !== undefined && (typeof name !== "string" || name.trim() === "")) {
     res.status(400).json({ error: "Course name cannot be empty" });
     return;
   }
 
+  if (!classTimesInOrder(classStart, classEnd)) {
+    res.status(400).json({ error: "A class must end after it starts" });
+    return;
+  }
+
   try {
+    // The Academic preferences screen sends only { priority }: the other fields stay as they are.
     const course = await Course.findOneAndUpdate(
       { _id: id, userId: req.userId },
-      { name, code, term, description, palette, icon, progress, completed },
+      {
+        name,
+        code,
+        term,
+        description,
+        palette,
+        icon,
+        progress,
+        completed,
+        classDays,
+        classStart,
+        classEnd,
+        room,
+        priority,
+      },
       { returnDocument: "after", runValidators: true },
     );
 

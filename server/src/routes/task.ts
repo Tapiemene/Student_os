@@ -117,6 +117,12 @@ router.patch("/:id", async (req: AuthRequest, res) => {
     return;
   }
 
+  // Only the Tasks screen's check button sends "done", and it always flips it.
+  // So done: true means "marked done now", and done: false clears the date.
+  let doneAt: Date | null | undefined;
+  if (done === true) doneAt = new Date();
+  if (done === false) doneAt = null;
+
   try {
     // A linked course must belong to this user.
     if (changesCourse) {
@@ -129,7 +135,7 @@ router.patch("/:id", async (req: AuthRequest, res) => {
 
     const task = await Task.findOneAndUpdate(
       { _id: id, userId: req.userId },
-      { title, courseId, kind, dueDate, time, priority, done },
+      { title, courseId, kind, dueDate, time, priority, done, doneAt },
       { returnDocument: "after", runValidators: true },
     );
 
