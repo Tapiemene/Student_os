@@ -1,6 +1,8 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import { Course } from "../models/Course";
+import { Exam } from "../models/Exam";
+import { Task } from "../models/Task";
 import { requireAuth, AuthRequest } from "../middleware/requireAuth";
 
 const router = Router();
@@ -68,6 +70,10 @@ router.delete("/:id", async (req: AuthRequest, res) => {
       res.status(404).json({ error: "Course not found" });
       return;
     }
+
+    // Its exams go with it. Its tasks stay, as personal tasks.
+    await Exam.deleteMany({ courseId: id, userId: req.userId });
+    await Task.updateMany({ courseId: id, userId: req.userId }, { courseId: null });
 
     res.json({ message: "Course deleted" });
   } catch (error) {

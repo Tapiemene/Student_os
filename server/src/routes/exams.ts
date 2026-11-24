@@ -95,12 +95,29 @@ router.patch("/:id", async (req: AuthRequest, res) => {
     return;
   }
 
-  const { date, time, ready, topicsDone, topicsTotal } = req.body ?? {};
+  const { courseId, date, time, ready, topicsDone, topicsTotal } = req.body ?? {};
+
+  if (
+    courseId !== undefined &&
+    (typeof courseId !== "string" || !mongoose.isObjectIdOrHexString(courseId))
+  ) {
+    res.status(400).json({ error: "Choose a course" });
+    return;
+  }
 
   try {
+    // A new course must belong to this user.
+    if (courseId !== undefined) {
+      const course = await Course.findOne({ _id: courseId, userId: req.userId });
+      if (!course) {
+        res.status(404).json({ error: "Course not found" });
+        return;
+      }
+    }
+
     const exam = await Exam.findOneAndUpdate(
       { _id: id, userId: req.userId },
-      { date, time, ready, topicsDone, topicsTotal },
+      { courseId, date, time, ready, topicsDone, topicsTotal },
       { returnDocument: "after", runValidators: true },
     );
 

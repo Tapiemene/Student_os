@@ -103,12 +103,33 @@ router.patch("/:id", async (req: AuthRequest, res) => {
     return;
   }
 
-  const { title, kind, dueDate, time, priority, done } = req.body ?? {};
+  const { title, courseId, kind, dueDate, time, priority, done } = req.body ?? {};
+  // courseId: not sent = keep it, null = make it a personal task, an id = link it to that course.
+  const changesCourse = courseId !== undefined && courseId !== null;
+
+  if (title !== undefined && (typeof title !== "string" || title.trim() === "")) {
+    res.status(400).json({ error: "Task title cannot be empty" });
+    return;
+  }
+
+  if (changesCourse && (typeof courseId !== "string" || !mongoose.isObjectIdOrHexString(courseId))) {
+    res.status(400).json({ error: "Invalid course" });
+    return;
+  }
 
   try {
+    // A linked course must belong to this user.
+    if (changesCourse) {
+      const course = await Course.findOne({ _id: courseId, userId: req.userId });
+      if (!course) {
+        res.status(404).json({ error: "Course not found" });
+        return;
+      }
+    }
+
     const task = await Task.findOneAndUpdate(
       { _id: id, userId: req.userId },
-      { title, kind, dueDate, time, priority, done },
+      { title, courseId, kind, dueDate, time, priority, done },
       { returnDocument: "after", runValidators: true },
     );
 

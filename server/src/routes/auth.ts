@@ -84,4 +84,60 @@ router.get("/me", requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
+// Change the signed-in user's profile (Profile screen) or monthly budget (Budget screen).
+// Only the fields that are sent are checked and changed: Mongoose skips the ones that are undefined.
+router.patch("/me", requireAuth, async (req: AuthRequest, res) => {
+  const { name, university, program, year, monthlyBudget } = req.body ?? {};
+
+  if (name !== undefined && (typeof name !== "string" || name.trim() === "")) {
+    res.status(400).json({ error: "Your name cannot be empty" });
+    return;
+  }
+
+  if (year !== undefined && (!Number.isInteger(year) || year < 1 || year > 8)) {
+    res.status(400).json({ error: "The year must be a whole number from 1 to 8" });
+    return;
+  }
+
+  if (
+    monthlyBudget !== undefined &&
+    (typeof monthlyBudget !== "number" || !Number.isFinite(monthlyBudget) || monthlyBudget < 0)
+  ) {
+    res.status(400).json({ error: "The monthly budget must be 0 or more" });
+    return;
+  }
+
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.userId,
+      {
+        name,
+        university,
+        program,
+        year,
+        // Rounded to cents only when it was sent. Math.round(undefined * 100) would give NaN.
+        monthlyBudget:
+          monthlyBudget === undefined ? undefined : Math.round(monthlyBudget * 100) / 100,
+      },
+      { returnDocument: "after", runValidators: true },
+    ).select("-passwordHash");
+
+    if (!user) {
+      res.status(404).json({ error: "User not found" });
+      return;
+    }
+
+    res.json(user);
+  } catch (error) {
+    if (
+      error instanceof mongoose.Error.ValidationError ||
+      error instanceof mongoose.Error.CastError
+    ) {
+      res.status(400).json({ error: error.message });
+      return;
+    }
+    res.status(500).json({ error: "Could not update profile" });
+  }
+});
+
 export default router;
