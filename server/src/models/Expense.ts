@@ -9,7 +9,7 @@ const expenseSchema = new Schema(
     // In euros, rounded to the cent by the routes.
     amount: { type: Number, required: true, min: 0.01 },
     category: { type: String, enum: EXPENSE_CATEGORIES, default: "other" },
-    note: { type: String, trim: true, default: "" },
+    note: { type: String, trim: true, default: "", maxlength: [200, "The note can be 200 characters at most"] },
     // The day of the expense, at midnight.
     date: { type: Date, required: true },
   },

@@ -141,6 +141,15 @@ router.patch("/:id", async (req: AuthRequest, res) => {
   }
 
   try {
+    // Only one of the two times sent: compare it with the time already saved.
+    if ((classStart === undefined) !== (classEnd === undefined)) {
+      const saved = await Course.findOne({ _id: id, userId: req.userId }).select("classStart classEnd");
+      if (saved && !classTimesInOrder(classStart ?? saved.classStart, classEnd ?? saved.classEnd)) {
+        res.status(400).json({ error: "A class must end after it starts" });
+        return;
+      }
+    }
+
     // The Academic preferences screen sends only { priority }: the other fields stay as they are.
     const course = await Course.findOneAndUpdate(
       { _id: id, userId: req.userId },

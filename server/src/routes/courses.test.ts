@@ -13,22 +13,11 @@ import {
   startTestDatabase,
   stopTestDatabase,
 } from "../testDatabase";
+import { signUpAndLogIn } from "../testUsers";
 
 beforeAll(startTestDatabase, 30000);
 afterEach(clearTestDatabase);
 afterAll(stopTestDatabase);
-
-// Signs a new student up and logs them in.
-// Gives back the Authorization header that their requests need.
-async function signUpAndLogIn(email: string) {
-  await request(app)
-    .post("/api/auth/signup")
-    .send({ name: "Student", email, password: "password123" });
-  const login = await request(app)
-    .post("/api/auth/login")
-    .send({ email, password: "password123" });
-  return `Bearer ${login.body.token}`;
-}
 
 const maths = {
   name: "Maths",
@@ -85,6 +74,22 @@ describe("courses", () => {
     expect(response.body.priority).toBe("High");
     expect(response.body.name).toBe("Maths");
     expect(response.body.classStart).toBe("14:00");
+  });
+
+  // Only the end is sent: it must still come after the start that is saved.
+  it("compares a single new time with the saved one", async () => {
+    const alex = await signUpAndLogIn("alex@example.com");
+    const created = await request(app)
+      .post("/api/courses")
+      .set("Authorization", alex)
+      .send(maths);
+
+    const response = await request(app)
+      .patch(`/api/courses/${created.body._id}`)
+      .set("Authorization", alex)
+      .send({ classEnd: "13:00" });
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: "A class must end after it starts" });
   });
 
   it("deletes a course with its exams, and keeps its tasks as personal tasks", async () => {

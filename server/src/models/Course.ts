@@ -1,7 +1,5 @@
 import { model, Schema } from "mongoose";
-
-// "08:00" to "23:59". Mongoose lets an empty text through.
-const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+import { TIME } from "../utils/classTimes";
 
 const courseSchema = new Schema(
   {
@@ -11,16 +9,17 @@ const courseSchema = new Schema(
       required: true,
       index: true,
     },
-    name: { type: String, required: true, trim: true },
-    code: { type: String, trim: true },
-    term: { type: String, trim: true },
-    description: { type: String, trim: true },
+    // The longest texts allowed keep one student from filling the database.
+    name: { type: String, required: true, trim: true, maxlength: [100, "The course name can be 100 characters at most"] },
+    code: { type: String, trim: true, maxlength: [30, "The course code can be 30 characters at most"] },
+    term: { type: String, trim: true, maxlength: [40, "The term can be 40 characters at most"] },
+    description: { type: String, trim: true, maxlength: [500, "The description can be 500 characters at most"] },
     palette: {
       type: String,
       enum: ["indigo", "green", "orange", "blue", "lilac", "pink", "gray"],
       default: "indigo",
     },
-    icon: { type: String, default: "book" },
+    icon: { type: String, default: "book", maxlength: 30 },
     progress: { type: Number, min: 0, max: 100, default: 0 },
     completed: { type: Boolean, default: false },
     // When the class meets each week. Days are counted like Date.getDay(): 0 = Sunday, 1 = Monday... 6 = Saturday.
@@ -28,7 +27,7 @@ const courseSchema = new Schema(
     // Times are written "08:00". An empty text means no time.
     classStart: { type: String, trim: true, default: "", match: TIME },
     classEnd: { type: String, trim: true, default: "", match: TIME },
-    room: { type: String, trim: true, default: "" },
+    room: { type: String, trim: true, default: "", maxlength: [50, "The room can be 50 characters at most"] },
     // Set on the Academic preferences screen. High puts a "Priority" badge on Home.
     priority: {
       type: String,
